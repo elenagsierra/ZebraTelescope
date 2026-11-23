@@ -1,0 +1,27 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_640_p40_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/redwood_640_p40_fp32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: GPU delegate created.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 545 out of 545 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+INFO: Initialized OpenCL-based API.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 202.036
+INFO: Initialized session in 7127.48ms.
+INFO: Created 1 GPU delegate kernels.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=5 first=117621 curr=119043 min=109963 max=128034 avg=117389 std=6282 p5=109963 median=117621 p95=128034
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=128321 curr=123218 min=106718 max=139833 avg=125109 std=5976 p5=118037 median=123982 p95=135695
+
+INFO: Inference timings in us: Init: 7127476, First inference: 117621, Warmup (avg): 117389, Inference (avg): 125109
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=784.074 overall=784.074

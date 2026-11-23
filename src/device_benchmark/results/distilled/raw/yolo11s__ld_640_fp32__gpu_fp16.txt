@@ -1,0 +1,30 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolo11s__ld_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [yolo11s__ld_640_fp32_1181669290]
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/yolo11s__ld_640_fp32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: GPU delegate created.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 340 out of 340 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+ERROR: File /data/local/tmp/cache/yolo11s__ld_640_fp32_1181669290_12342957596273293752.bin couldn't be opened for reading: No such file or directory
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 37.7489
+INFO: Initialized session in 1789.09ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=11 first=42863 curr=50951 min=42863 max=50951 avg=47188.1 std=1978 p5=42863 median=47291 p95=50951
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=51514 curr=54091 min=44614 max=61827 avg=55736.2 std=3573 p5=48971 median=57160 p95=59606
+
+INFO: Inference timings in us: Init: 1789087, First inference: 42863, Warmup (avg): 47188.1, Inference (avg): 55736.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=285.73 overall=285.73

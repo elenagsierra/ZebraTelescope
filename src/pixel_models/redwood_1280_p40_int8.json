@@ -1,0 +1,202 @@
+{
+ "arch": "redwood_1280_p40",
+ "image_size": 1280,
+ "input_shape": [
+  1,
+  3,
+  768,
+  1344
+ ],
+ "output_shapes": [
+  [
+   1,
+   96,
+   168,
+   24
+  ],
+  [
+   1,
+   48,
+   84,
+   24
+  ],
+  [
+   1,
+   24,
+   42,
+   24
+  ],
+  [
+   1,
+   12,
+   21,
+   24
+  ]
+ ],
+ "raw_shapes": [
+  [
+   1,
+   3,
+   96,
+   168,
+   8
+  ],
+  [
+   1,
+   3,
+   48,
+   84,
+   8
+  ],
+  [
+   1,
+   3,
+   24,
+   42,
+   8
+  ],
+  [
+   1,
+   3,
+   12,
+   21,
+   8
+  ]
+ ],
+ "layout": {
+  "input_nhwc": true,
+  "outputs": [
+   {
+    "nhwc": true,
+    "anchors": 3
+   },
+   {
+    "nhwc": true,
+    "anchors": 3
+   },
+   {
+    "nhwc": true,
+    "anchors": 3
+   },
+   {
+    "nhwc": true,
+    "anchors": 3
+   }
+  ]
+ },
+ "stride": 64,
+ "macs": 97745419320,
+ "decode": {
+  "anchors_px": [
+   [
+    [
+     19.0,
+     27.0
+    ],
+    [
+     44.0,
+     40.0
+    ],
+    [
+     38.0,
+     93.99999237060547
+    ]
+   ],
+   [
+    [
+     96.00000762939453,
+     68.0
+    ],
+    [
+     86.0,
+     152.0
+    ],
+    [
+     180.0,
+     137.0
+    ]
+   ],
+   [
+    [
+     140.0,
+     301.0
+    ],
+    [
+     303.0,
+     264.0
+    ],
+    [
+     238.0,
+     542.0
+    ]
+   ],
+   [
+    [
+     436.0,
+     615.0
+    ],
+    [
+     739.0,
+     380.0
+    ],
+    [
+     925.0,
+     792.0
+    ]
+   ]
+  ],
+  "stride": [
+   8.0,
+   16.0,
+   32.0,
+   64.0
+  ]
+ },
+ "postprocess_ms_host": 7.828159999917261,
+ "precision": "int8",
+ "source": "e5_qat_1280_p40.pt2",
+ "requantize_to_depthwise": 11,
+ "tpu_split": [
+  "litert_torch._convert.to_channel_last_io.ChannelLastIOWrapper;178",
+  "litert_torch._convert.to_channel_last_io.ChannelLastIOWrapper;218",
+  "litert_torch._convert.to_channel_last_io.ChannelLastIOWrapper;295",
+  "litert_torch._convert.to_channel_last_io.ChannelLastIOWrapper;534"
+ ],
+ "checks": {
+  "bytes": 51713632,
+  "ops": {
+   "CONV_2D": 163,
+   "LOGISTIC": 159,
+   "MUL": 159,
+   "PAD": 8,
+   "QUANTIZE": 4,
+   "ADD": 32,
+   "CONCATENATION": 18,
+   "DEPTHWISE_CONV_2D": 11,
+   "MAX_POOL_2D": 3,
+   "RESIZE_NEAREST_NEIGHBOR": 3
+  },
+  "input_dtype": "int8",
+  "input_quantization": [
+   0.003883891273289919,
+   -128.0
+  ],
+  "op_versions": {
+   "CONV_2D": 3,
+   "LOGISTIC": 2,
+   "MUL": 2,
+   "PAD": 2,
+   "ADD": 2,
+   "CONCATENATION": 2,
+   "QUANTIZE": 1,
+   "MAX_POOL_2D": 2,
+   "RESIZE_NEAREST_NEIGHBOR": 3,
+   "DEPTHWISE_CONV_2D": 3
+  },
+  "gpu_compatible": true,
+  "int8_mean_steps": 0.7529635429382324,
+  "int8_max_steps": 30.00000762939453,
+  "int8_frac_over_2_steps": 0.06185807656395892,
+  "problems": []
+ }
+}

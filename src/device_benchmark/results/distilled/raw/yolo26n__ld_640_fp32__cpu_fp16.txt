@@ -1,0 +1,26 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolo26n__ld_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Use xnnpack: [1]
+INFO: xnnpack_force_fp16: [1]
+INFO: Loaded model /data/local/tmp/yolo26n__ld_640_fp32.tflite
+INFO: XNNPack FP16 inference enabled.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: XNNPACK delegate created.
+VERBOSE: Replacing 402 out of 404 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for subgraph 0.
+INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 3 delegate kernels.
+INFO: The input model file size (MB): 9.66966
+INFO: Initialized session in 39.106ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=19 first=48864 curr=24104 min=23153 max=48864 avg=26219.3 std=5831 p5=23153 median=24104 p95=48864
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=24196 curr=22208 min=20949 max=24196 avg=21882.7 std=707 p5=20966 median=21893 p95=23171
+
+INFO: Inference timings in us: Init: 39106, First inference: 48864, Warmup (avg): 26219.3, Inference (avg): 21882.7
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=41.9102 overall=52.3047

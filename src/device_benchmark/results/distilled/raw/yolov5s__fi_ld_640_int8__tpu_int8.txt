@@ -1,0 +1,33 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolov5s__fi_ld_640_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [yolov5s__fi_ld_640_int8_924059289]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/yolov5s__fi_ld_640_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+ERROR: File /data/local/tmp/cache/yolov5s__fi_ld_640_int8_924059289_13266445578064866143.bin couldn't be opened for reading: No such file or directory
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+VERBOSE: Replacing 267 out of 273 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 2 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be partially executed by the delegate w/ 1 delegate kernels.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 6 out of 7 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 2 partitions for subgraph 0.
+INFO: The input model file size (MB): 9.50218
+INFO: Initialized session in 4047.54ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=40 first=14455 curr=14428 min=6928 max=15840 avg=12622 std=1724 p5=10531 median=12737 p95=15760
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=82 first=8788 curr=15961 min=5811 max=19171 avg=12264.3 std=3284 p5=6379 median=12225 p95=17359
+
+INFO: Inference timings in us: Init: 4047540, First inference: 14455, Warmup (avg): 12622, Inference (avg): 12264.3
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=29.9727 overall=32.082

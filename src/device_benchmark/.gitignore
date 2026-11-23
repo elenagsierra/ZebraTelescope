@@ -1,0 +1,13 @@
+# exported models, saved shard detections (a local link or folder), and logs; local-only tests, planning notes, and tool settings
+models/
+models_distilled/
+results/shards
+results/distilled/shards/
+jobs/logs/*
+!jobs/logs/.gitkeep
+results/**/*.lock
+__pycache__/
+.ipynb_checkpoints/
+tests/
+PLAN.md
+.claude/

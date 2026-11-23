@@ -1,0 +1,30 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolo26s__fi_ld_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [yolo26s__fi_ld_640_fp32_3610966319]
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/yolo26s__fi_ld_640_fp32.tflite
+INFO: GPU delegate created.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 404 out of 404 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+ERROR: File /data/local/tmp/cache/yolo26s__fi_ld_640_fp32_3610966319_14577163925286396425.bin couldn't be opened for reading: No such file or directory
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 37.9743
+INFO: Initialized session in 1827.54ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=11 first=40528 curr=48906 min=40528 max=53891 avg=48473.9 std=3551 p5=40528 median=48887 p95=53891
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=49181 curr=58622 min=48572 max=64557 avg=56683.2 std=4607 p5=49467 median=58622 p95=62511
+
+INFO: Inference timings in us: Init: 1827541, First inference: 40528, Warmup (avg): 48473.9, Inference (avg): 56683.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=281.312 overall=281.312

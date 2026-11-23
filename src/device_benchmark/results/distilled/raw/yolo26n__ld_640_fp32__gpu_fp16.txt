@@ -1,0 +1,30 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolo26n__ld_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [yolo26n__ld_640_fp32_2188948720]
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/yolo26n__ld_640_fp32.tflite
+INFO: GPU delegate created.
+INFO: Loaded OpenCL library with dlopen.
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+VERBOSE: Replacing 404 out of 404 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+ERROR: File /data/local/tmp/cache/yolo26n__ld_640_fp32_2188948720_17069172570411971661.bin couldn't be opened for reading: No such file or directory
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 9.66966
+INFO: Initialized session in 1163.05ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=17 first=25415 curr=36070 min=25415 max=37747 avg=30469.8 std=3475 p5=25415 median=29747 p95=37747
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=30422 curr=28374 min=27359 max=40905 avg=32521.2 std=2964 p5=28033 median=32940 p95=37424
+
+INFO: Inference timings in us: Init: 1163054, First inference: 25415, Warmup (avg): 30469.8, Inference (avg): 32521.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=152.086 overall=152.086

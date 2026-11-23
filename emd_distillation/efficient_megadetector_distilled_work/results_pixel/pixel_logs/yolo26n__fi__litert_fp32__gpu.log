@@ -1,0 +1,35 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min num runs: [50]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [60]
+INFO: Min warmup runs: [10]
+INFO: Report the peak memory footprint: [1]
+INFO: Graph: [/data/local/tmp/yolo26n__fi__litert_fp32.tflite]
+INFO: Signature to run: []
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/yolo26n__fi__litert_fp32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: GPU delegate created.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 414 out of 414 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 9.89504
+INFO: Initialized session in 1138.9ms.
+INFO: Running benchmark for at least 10 iterations and at least 0.5 seconds but terminate if exceeding 60 seconds.
+INFO: count=16 first=29000 curr=32910 min=25680 max=37509 avg=30506.3 std=3684 p5=25680 median=30385 p95=37509
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 60 seconds.
+INFO: count=901 first=29650 curr=30661 min=24555 max=44536 avg=31801.8 std=2788 p5=27504 median=31831 p95=36044
+
+INFO: Inference timings in us: Init: 1138899, First inference: 29000, Warmup (avg): 30506.3, Inference (avg): 31801.8
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=148.277 overall=154.508
+INFO: Overall peak memory footprint (MB) via periodic monitoring: 164.656
+INFO: Memory status at the end of exeution:
+INFO: - VmRSS              : 164 MB
+INFO: + RssAnnon           : 67 MB
+INFO: + RssFile + RssShmem : 97 MB

@@ -1,0 +1,13 @@
+.venv/
+.venv-host/
+__pycache__/
+.pytest_cache/
+.claude/
+*.[mM][pP]4
+.mcp.json
+outputs/
+data/ohio-has-zebras?
+data/labelled_ohio_data
+data/unlabelled_Ohio_videos
+CLAUDE.md
+ZebraTelescope-7.pdf

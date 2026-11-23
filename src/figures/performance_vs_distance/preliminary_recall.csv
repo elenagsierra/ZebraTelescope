@@ -1,0 +1,12 @@
+family,arch,lens,runtime,n_images,recall_all
+Pruned,redwood_1280_p40,Wide,pytorch,20194,0.215877040908738
+Pruned,redwood_1280_p60,Wide,pytorch,20194,0.2087484151421844
+Pruned,redwood_960_p40,Wide,pytorch,20194,0.1828473102698786
+Pruned,redwood_960_p20,Wide,pytorch,20194,0.1831707506404119
+Pruned,redwood_960_p40,Long,pytorch,25036,0.8592079245934998
+Pruned,redwood_1280_p60,Long,pytorch,25036,0.842755946324701
+Pruned,redwood_1280_p40,Long,pytorch,25036,0.8622410781133018
+Distilled,yolov5s__fi_ld_640,Wide,litert,20194,0.182394493751132
+Distilled,yolo26s__fi_640,Wide,litert,20194,0.1777757652599166
+Distilled,yolo26n__fi_640,Wide,litert,20194,0.1761326881776075
+Distilled,yolo26n__fi_ld_640,Wide,litert,20194,0.1824462442104173

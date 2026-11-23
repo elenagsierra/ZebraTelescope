@@ -1,0 +1,30 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/yolov5s__fi_ld_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [yolov5s__fi_ld_640_fp32_2259092841]
+INFO: Use gpu: [1]
+INFO: Loaded model /data/local/tmp/yolov5s__fi_ld_640_fp32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for GPU.
+INFO: GPU delegate created.
+INFO: Loaded OpenCL library with dlopen.
+VERBOSE: Replacing 261 out of 261 node(s) with delegate (TfLiteGpuDelegateV2) node, yielding 1 partitions for subgraph 0.
+ERROR: File /data/local/tmp/cache/yolov5s__fi_ld_640_fp32_2259092841_13539582809746163260.bin couldn't be opened for reading: No such file or directory
+INFO: Initialized OpenCL-based API.
+INFO: Created 1 GPU delegate kernels.
+INFO: Explicitly applied GPU delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 36.5234
+INFO: Initialized session in 1746.84ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=11 first=51416 curr=45512 min=40971 max=51416 avg=45429.5 std=3374 p5=40971 median=45354 p95=51416
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=48956 curr=56424 min=48956 max=61500 avg=55146.2 std=2417 p5=52362 median=55570 p95=59320
+
+INFO: Inference timings in us: Init: 1746839, First inference: 51416, Warmup (avg): 45429.5, Inference (avg): 55146.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=295.285 overall=295.285

@@ -1,0 +1,140 @@
+[
+  {
+    "video": "sighting_1_260-280m/DWARF3_TELE_2026-10-14-11-07-32-968.mp4",
+    "frames": 10257,
+    "detector_seconds": 667.6568202939961,
+    "end_to_end_seconds": 2092.0671453049945
+  },
+  {
+    "video": "sighting_1_260-280m/DWARF3_TELE_2026-10-14-11-14-34-653.mp4",
+    "frames": 7306,
+    "detector_seconds": 674.8178353740004,
+    "end_to_end_seconds": 1714.5579291480026
+  },
+  {
+    "video": "sighting_1_260-280m/DWARF3_TELE_2026-10-14-11-18-59-252.mp4",
+    "frames": 1879,
+    "detector_seconds": 171.93078146799962,
+    "end_to_end_seconds": 444.3549426430036
+  },
+  {
+    "video": "sighting_1_260-280m/DWARF3_TELE_2026-10-14-11-20-14-020.mp4",
+    "frames": 2117,
+    "detector_seconds": 125.74388787000498,
+    "end_to_end_seconds": 432.1340512530005
+  },
+  {
+    "video": "sighting_1_260-280m/DWARF3_WIDE_2026-10-14-11-21-54-048.mp4",
+    "frames": 5406,
+    "detector_seconds": 174.69247113400343,
+    "end_to_end_seconds": 453.3487255240034
+  },
+  {
+    "video": "sighting_2_400-480m/DWARF3_TELE_2026-10-14-11-51-08-434.mp4",
+    "frames": 6611,
+    "detector_seconds": 313.37480720700114,
+    "end_to_end_seconds": 1158.4456108789964
+  },
+  {
+    "video": "sighting_2_400-480m/DWARF3_TELE_2026-10-14-11-55-20-766.mp4",
+    "frames": 13017,
+    "detector_seconds": 932.2883267360012,
+    "end_to_end_seconds": 2658.3837228129996
+  },
+  {
+    "video": "sighting_2_400-480m/DWARF3_WIDE_2026-10-14-11-45-13-481.mp4",
+    "frames": 7129,
+    "detector_seconds": 450.267678158998,
+    "end_to_end_seconds": 773.1465303439982
+  },
+  {
+    "video": "sighting_3_620m/DWARF3_TELE_2026-10-14-12-23-11-282.mp4",
+    "frames": 3274,
+    "detector_seconds": 276.1875509169986,
+    "end_to_end_seconds": 710.4987754469985
+  },
+  {
+    "video": "sighting_3_620m/DWARF3_TELE_2026-10-14-12-25-27-025.mp4",
+    "frames": 6258,
+    "detector_seconds": 374.62606123400474,
+    "end_to_end_seconds": 1190.6623172710024
+  },
+  {
+    "video": "sighting_3_620m/DWARF3_TELE_2026-10-14-12-29-21-850.mp4",
+    "frames": 5482,
+    "detector_seconds": 280.689713406995,
+    "end_to_end_seconds": 998.6971771830067
+  },
+  {
+    "video": "sighting_3_620m/DWARF3_WIDE_2026-10-14-12-21-14-214.mp4",
+    "frames": 2892,
+    "detector_seconds": 115.38095812999381,
+    "end_to_end_seconds": 248.23605024700373
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_TELE_2026-10-14-12-58-19-622.mp4",
+    "frames": 3762,
+    "detector_seconds": 271.11400172999856,
+    "end_to_end_seconds": 757.2627978710007
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_TELE_2026-10-14-13-00-38-007.mp4",
+    "frames": 1334,
+    "detector_seconds": 77.01538910099771,
+    "end_to_end_seconds": 268.03402648500196
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_TELE_2026-10-14-13-01-34-941.mp4",
+    "frames": 905,
+    "detector_seconds": 47.49202030699962,
+    "end_to_end_seconds": 169.54978842099808
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_TELE_2026-10-14-13-02-12-369.mp4",
+    "frames": 1052,
+    "detector_seconds": 90.00130039500073,
+    "end_to_end_seconds": 229.57765876800113
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_WIDE_2026-10-14-12-57-15-412.mp4",
+    "frames": 1044,
+    "detector_seconds": 69.45311057600338,
+    "end_to_end_seconds": 128.8571590510037
+  },
+  {
+    "video": "sighting_5_50-60m+20m+AF/DWARF3_WIDE_2026-10-14-13-02-53-035.mp4",
+    "frames": 1032,
+    "detector_seconds": 31.93635092600016,
+    "end_to_end_seconds": 88.07382372000575
+  },
+  {
+    "video": "sigthing_6_100-120m+AF/DWARF3_TELE_2026-10-14-13-08-54-496.mp4",
+    "frames": 2120,
+    "detector_seconds": 153.92643361900264,
+    "end_to_end_seconds": 409.59163937300036
+  },
+  {
+    "video": "sigthing_6_100-120m+AF/DWARF3_TELE_2026-10-14-13-10-17-155.mp4",
+    "frames": 1686,
+    "detector_seconds": 78.92336651300138,
+    "end_to_end_seconds": 288.01359025099373
+  },
+  {
+    "video": "sigthing_6_100-120m+AF/DWARF3_TELE_2026-10-14-13-11-26-842.mp4",
+    "frames": 7019,
+    "detector_seconds": 323.0389069640005,
+    "end_to_end_seconds": 1184.0568869510025
+  },
+  {
+    "video": "sigthing_6_100-120m+AF/DWARF3_TELE_2026-10-14-13-15-34-482.mp4",
+    "frames": 1014,
+    "detector_seconds": 47.92218748599407,
+    "end_to_end_seconds": 176.05747032399813
+  },
+  {
+    "video": "sigthing_6_100-120m+AF/DWARF3_WIDE_2026-10-14-13-07-17-011.mp4",
+    "frames": 2691,
+    "detector_seconds": 83.76986957999907,
+    "end_to_end_seconds": 234.69031598100264
+  }
+]

@@ -1,0 +1,8 @@
+__pycache__/
+.DS_Store
+logs/
+third_party/
+weights
+*.pt
+*.tflite
+!**/pixel_models/*.tflite
