@@ -1,0 +1,2239 @@
+{
+ "images": [
+  {
+   "file": "frame000000.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.969,
+     "bbox": [
+      0.1937,
+      0.1523,
+      0.6416,
+      0.7759
+     ]
+    }
+   ],
+   "frame_number": 0
+  },
+  {
+   "file": "frame000030.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.972,
+     "bbox": [
+      0.1783,
+      0.143,
+      0.6484,
+      0.7675
+     ]
+    }
+   ],
+   "frame_number": 30
+  },
+  {
+   "file": "frame000060.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.973,
+     "bbox": [
+      0.2104,
+      0.1351,
+      0.6083,
+      0.768
+     ]
+    }
+   ],
+   "frame_number": 60
+  },
+  {
+   "file": "frame000090.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.968,
+     "bbox": [
+      0.1533,
+      0.1425,
+      0.6468,
+      0.7726
+     ]
+    }
+   ],
+   "frame_number": 90
+  },
+  {
+   "file": "frame000120.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1388,
+      0.1416,
+      0.6632,
+      0.7712
+     ]
+    }
+   ],
+   "frame_number": 120
+  },
+  {
+   "file": "frame000150.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.968,
+     "bbox": [
+      0.1388,
+      0.1314,
+      0.67,
+      0.7851
+     ]
+    }
+   ],
+   "frame_number": 150
+  },
+  {
+   "file": "frame000180.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.2083,
+      0.1282,
+      0.6114,
+      0.7754
+     ]
+    }
+   ],
+   "frame_number": 180
+  },
+  {
+   "file": "frame000210.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.973,
+     "bbox": [
+      0.1684,
+      0.1231,
+      0.7117,
+      0.7805
+     ]
+    }
+   ],
+   "frame_number": 210
+  },
+  {
+   "file": "frame000240.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.1708,
+      0.1273,
+      0.6851,
+      0.7703
+     ]
+    }
+   ],
+   "frame_number": 240
+  },
+  {
+   "file": "frame000270.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.96,
+     "bbox": [
+      0.1734,
+      0.1263,
+      0.6583,
+      0.7759
+     ]
+    }
+   ],
+   "frame_number": 270
+  },
+  {
+   "file": "frame000300.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1627,
+      0.1175,
+      0.7221,
+      0.7333
+     ]
+    }
+   ],
+   "frame_number": 300
+  },
+  {
+   "file": "frame000330.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.97,
+     "bbox": [
+      0.2744,
+      0.1245,
+      0.5421,
+      0.7763
+     ]
+    }
+   ],
+   "frame_number": 330
+  },
+  {
+   "file": "frame000360.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.2434,
+      0.1203,
+      0.5005,
+      0.774
+     ]
+    }
+   ],
+   "frame_number": 360
+  },
+  {
+   "file": "frame000390.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.972,
+     "bbox": [
+      0.213,
+      0.118,
+      0.5283,
+      0.7865
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.006,
+     "bbox": [
+      0.6098,
+      0.0,
+      0.0111,
+      0.0143
+     ]
+    }
+   ],
+   "frame_number": 390
+  },
+  {
+   "file": "frame000420.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.2052,
+      0.1074,
+      0.5453,
+      0.7902
+     ]
+    }
+   ],
+   "frame_number": 420
+  },
+  {
+   "file": "frame000450.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.974,
+     "bbox": [
+      0.1416,
+      0.124,
+      0.6013,
+      0.7736
+     ]
+    }
+   ],
+   "frame_number": 450
+  },
+  {
+   "file": "frame000480.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.2169,
+      0.1249,
+      0.6859,
+      0.7759
+     ]
+    }
+   ],
+   "frame_number": 480
+  },
+  {
+   "file": "frame000510.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.2338,
+      0.1226,
+      0.664,
+      0.7768
+     ]
+    }
+   ],
+   "frame_number": 510
+  },
+  {
+   "file": "frame000540.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.963,
+     "bbox": [
+      0.1963,
+      0.1259,
+      0.6669,
+      0.7768
+     ]
+    }
+   ],
+   "frame_number": 540
+  },
+  {
+   "file": "frame000570.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.2002,
+      0.1259,
+      0.682,
+      0.7703
+     ]
+    }
+   ],
+   "frame_number": 570
+  },
+  {
+   "file": "frame000600.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.954,
+     "bbox": [
+      0.1721,
+      0.13,
+      0.7385,
+      0.7749
+     ]
+    }
+   ],
+   "frame_number": 600
+  },
+  {
+   "file": "frame000630.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.962,
+     "bbox": [
+      0.1794,
+      0.1203,
+      0.5786,
+      0.7856
+     ]
+    }
+   ],
+   "frame_number": 630
+  },
+  {
+   "file": "frame000660.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1458,
+      0.1222,
+      0.6317,
+      0.7837
+     ]
+    }
+   ],
+   "frame_number": 660
+  },
+  {
+   "file": "frame000690.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.2117,
+      0.1226,
+      0.601,
+      0.7754
+     ]
+    }
+   ],
+   "frame_number": 690
+  },
+  {
+   "file": "frame000720.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.97,
+     "bbox": [
+      0.1414,
+      0.1212,
+      0.6632,
+      0.7791
+     ]
+    }
+   ],
+   "frame_number": 720
+  },
+  {
+   "file": "frame000750.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1414,
+      0.1245,
+      0.6632,
+      0.7824
+     ]
+    }
+   ],
+   "frame_number": 750
+  },
+  {
+   "file": "frame000780.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.968,
+     "bbox": [
+      0.1598,
+      0.1236,
+      0.7174,
+      0.7833
+     ]
+    }
+   ],
+   "frame_number": 780
+  },
+  {
+   "file": "frame000810.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.913,
+     "bbox": [
+      0.1583,
+      0.1106,
+      0.6877,
+      0.7981
+     ]
+    }
+   ],
+   "frame_number": 810
+  },
+  {
+   "file": "frame000840.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.954,
+     "bbox": [
+      0.2419,
+      0.1254,
+      0.6317,
+      0.7912
+     ]
+    }
+   ],
+   "frame_number": 840
+  },
+  {
+   "file": "frame000870.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.963,
+     "bbox": [
+      0.0908,
+      0.1365,
+      0.638,
+      0.7796
+     ]
+    }
+   ],
+   "frame_number": 870
+  },
+  {
+   "file": "frame000900.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.969,
+     "bbox": [
+      0.2039,
+      0.1324,
+      0.6479,
+      0.7777
+     ]
+    }
+   ],
+   "frame_number": 900
+  },
+  {
+   "file": "frame000930.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1335,
+      0.1296,
+      0.6421,
+      0.793
+     ]
+    }
+   ],
+   "frame_number": 930
+  },
+  {
+   "file": "frame000960.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.955,
+     "bbox": [
+      0.164,
+      0.1388,
+      0.7158,
+      0.7995
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.037,
+     "bbox": [
+      0.164,
+      0.4847,
+      0.138,
+      0.3662
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.006,
+     "bbox": [
+      0.1643,
+      0.4925,
+      0.0585,
+      0.1143
+     ]
+    }
+   ],
+   "frame_number": 960
+  },
+  {
+   "file": "frame000990.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.169,
+      0.1259,
+      0.6971,
+      0.8041
+     ]
+    }
+   ],
+   "frame_number": 990
+  },
+  {
+   "file": "frame001020.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1828,
+      0.1328,
+      0.6453,
+      0.7967
+     ]
+    }
+   ],
+   "frame_number": 1020
+  },
+  {
+   "file": "frame001050.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.956,
+     "bbox": [
+      0.1414,
+      0.143,
+      0.7539,
+      0.7953
+     ]
+    }
+   ],
+   "frame_number": 1050
+  },
+  {
+   "file": "frame001080.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1846,
+      0.1518,
+      0.6804,
+      0.8032
+     ]
+    }
+   ],
+   "frame_number": 1080
+  },
+  {
+   "file": "frame001110.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.954,
+     "bbox": [
+      0.1695,
+      0.1486,
+      0.6752,
+      0.8064
+     ]
+    }
+   ],
+   "frame_number": 1110
+  },
+  {
+   "file": "frame001140.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.961,
+     "bbox": [
+      0.15,
+      0.1486,
+      0.5947,
+      0.805
+     ]
+    }
+   ],
+   "frame_number": 1140
+  },
+  {
+   "file": "frame001170.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.963,
+     "bbox": [
+      0.1502,
+      0.1453,
+      0.6156,
+      0.8032
+     ]
+    }
+   ],
+   "frame_number": 1170
+  },
+  {
+   "file": "frame001200.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.946,
+     "bbox": [
+      0.1322,
+      0.1449,
+      0.6408,
+      0.7916
+     ]
+    }
+   ],
+   "frame_number": 1200
+  },
+  {
+   "file": "frame001230.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1455,
+      0.1296,
+      0.621,
+      0.8083
+     ]
+    }
+   ],
+   "frame_number": 1230
+  },
+  {
+   "file": "frame001260.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1635,
+      0.1222,
+      0.6031,
+      0.8143
+     ]
+    }
+   ],
+   "frame_number": 1260
+  },
+  {
+   "file": "frame001290.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1669,
+      0.1032,
+      0.6013,
+      0.8421
+     ]
+    }
+   ],
+   "frame_number": 1290
+  },
+  {
+   "file": "frame001320.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.957,
+     "bbox": [
+      0.1252,
+      0.1027,
+      0.645,
+      0.8365
+     ]
+    }
+   ],
+   "frame_number": 1320
+  },
+  {
+   "file": "frame001350.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.96,
+     "bbox": [
+      0.1531,
+      0.106,
+      0.6252,
+      0.8314
+     ]
+    }
+   ],
+   "frame_number": 1350
+  },
+  {
+   "file": "frame001380.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1145,
+      0.1453,
+      0.7911,
+      0.7921
+     ]
+    }
+   ],
+   "frame_number": 1380
+  },
+  {
+   "file": "frame001410.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.964,
+     "bbox": [
+      0.2234,
+      0.1425,
+      0.7216,
+      0.7944
+     ]
+    }
+   ],
+   "frame_number": 1410
+  },
+  {
+   "file": "frame001440.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.966,
+     "bbox": [
+      0.163,
+      0.1541,
+      0.7403,
+      0.7921
+     ]
+    }
+   ],
+   "frame_number": 1440
+  },
+  {
+   "file": "frame001470.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.959,
+     "bbox": [
+      0.1645,
+      0.1611,
+      0.7216,
+      0.7814
+     ]
+    }
+   ],
+   "frame_number": 1470
+  },
+  {
+   "file": "frame001500.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.972,
+     "bbox": [
+      0.1625,
+      0.1578,
+      0.7231,
+      0.7875
+     ]
+    }
+   ],
+   "frame_number": 1500
+  },
+  {
+   "file": "frame001530.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1778,
+      0.1486,
+      0.7382,
+      0.7967
+     ]
+    }
+   ],
+   "frame_number": 1530
+  },
+  {
+   "file": "frame001560.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.164,
+      0.156,
+      0.7747,
+      0.787
+     ]
+    }
+   ],
+   "frame_number": 1560
+  },
+  {
+   "file": "frame001590.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.969,
+     "bbox": [
+      0.1729,
+      0.1412,
+      0.7124,
+      0.8055
+     ]
+    }
+   ],
+   "frame_number": 1590
+  },
+  {
+   "file": "frame001620.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.968,
+     "bbox": [
+      0.2169,
+      0.1509,
+      0.6518,
+      0.7925
+     ]
+    }
+   ],
+   "frame_number": 1620
+  },
+  {
+   "file": "frame001650.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.1705,
+      0.1555,
+      0.6914,
+      0.7888
+     ]
+    }
+   ],
+   "frame_number": 1650
+  },
+  {
+   "file": "frame001680.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.2023,
+      0.1587,
+      0.6945,
+      0.7888
+     ]
+    }
+   ],
+   "frame_number": 1680
+  },
+  {
+   "file": "frame001710.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.965,
+     "bbox": [
+      0.1632,
+      0.1569,
+      0.7934,
+      0.7944
+     ]
+    }
+   ],
+   "frame_number": 1710
+  },
+  {
+   "file": "frame001740.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.1966,
+      0.1486,
+      0.6929,
+      0.8013
+     ]
+    }
+   ],
+   "frame_number": 1740
+  },
+  {
+   "file": "frame001770.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.961,
+     "bbox": [
+      0.1768,
+      0.1333,
+      0.7739,
+      0.8157
+     ]
+    }
+   ],
+   "frame_number": 1770
+  },
+  {
+   "file": "frame001800.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.963,
+     "bbox": [
+      0.1869,
+      0.1333,
+      0.707,
+      0.8115
+     ]
+    }
+   ],
+   "frame_number": 1800
+  },
+  {
+   "file": "frame001830.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.1578,
+      0.1379,
+      0.7338,
+      0.8018
+     ]
+    }
+   ],
+   "frame_number": 1830
+  },
+  {
+   "file": "frame001860.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.1695,
+      0.1347,
+      0.7111,
+      0.8069
+     ]
+    }
+   ],
+   "frame_number": 1860
+  },
+  {
+   "file": "frame001890.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1505,
+      0.1328,
+      0.7138,
+      0.8037
+     ]
+    }
+   ],
+   "frame_number": 1890
+  },
+  {
+   "file": "frame001920.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.96,
+     "bbox": [
+      0.2184,
+      0.1287,
+      0.7617,
+      0.8125
+     ]
+    }
+   ],
+   "frame_number": 1920
+  },
+  {
+   "file": "frame001950.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1609,
+      0.1263,
+      0.814,
+      0.8199
+     ]
+    }
+   ],
+   "frame_number": 1950
+  },
+  {
+   "file": "frame001980.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.969,
+     "bbox": [
+      0.1651,
+      0.1337,
+      0.7549,
+      0.8078
+     ]
+    }
+   ],
+   "frame_number": 1980
+  },
+  {
+   "file": "frame002010.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.964,
+     "bbox": [
+      0.1658,
+      0.1287,
+      0.7846,
+      0.8157
+     ]
+    }
+   ],
+   "frame_number": 2010
+  },
+  {
+   "file": "frame002040.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.964,
+     "bbox": [
+      0.1763,
+      0.1356,
+      0.7697,
+      0.8078
+     ]
+    }
+   ],
+   "frame_number": 2040
+  },
+  {
+   "file": "frame002070.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.1945,
+      0.1402,
+      0.752,
+      0.7972
+     ]
+    }
+   ],
+   "frame_number": 2070
+  },
+  {
+   "file": "frame002100.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.1843,
+      0.1458,
+      0.745,
+      0.8037
+     ]
+    }
+   ],
+   "frame_number": 2100
+  },
+  {
+   "file": "frame002130.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.949,
+     "bbox": [
+      0.2591,
+      0.1421,
+      0.6723,
+      0.7981
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.005,
+     "bbox": [
+      0.0,
+      0.3481,
+      0.0401,
+      0.0703
+     ]
+    }
+   ],
+   "frame_number": 2130
+  },
+  {
+   "file": "frame002160.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.968,
+     "bbox": [
+      0.2156,
+      0.1384,
+      0.7184,
+      0.8101
+     ]
+    }
+   ],
+   "frame_number": 2160
+  },
+  {
+   "file": "frame002190.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.2695,
+      0.1361,
+      0.7296,
+      0.8083
+     ]
+    }
+   ],
+   "frame_number": 2190
+  },
+  {
+   "file": "frame002220.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.984,
+     "bbox": [
+      0.2619,
+      0.1347,
+      0.7093,
+      0.7944
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.123,
+     "bbox": [
+      0.0,
+      0.1601,
+      0.026,
+      0.7064
+     ]
+    }
+   ],
+   "frame_number": 2220
+  },
+  {
+   "file": "frame002250.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.979,
+     "bbox": [
+      0.2388,
+      0.1314,
+      0.7393,
+      0.7953
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.594,
+     "bbox": [
+      0.0,
+      0.1509,
+      0.0742,
+      0.6499
+     ]
+    }
+   ],
+   "frame_number": 2250
+  },
+  {
+   "file": "frame002280.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.984,
+     "bbox": [
+      0.2414,
+      0.1337,
+      0.7442,
+      0.7921
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.331,
+     "bbox": [
+      0.0,
+      0.1907,
+      0.0781,
+      0.4111
+     ]
+    }
+   ],
+   "frame_number": 2280
+  },
+  {
+   "file": "frame002310.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.986,
+     "bbox": [
+      0.2458,
+      0.1393,
+      0.7372,
+      0.787
+     ]
+    }
+   ],
+   "frame_number": 2310
+  },
+  {
+   "file": "frame002340.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.984,
+     "bbox": [
+      0.244,
+      0.1425,
+      0.7513,
+      0.7851
+     ]
+    }
+   ],
+   "frame_number": 2340
+  },
+  {
+   "file": "frame002370.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.979,
+     "bbox": [
+      0.2888,
+      0.1416,
+      0.6533,
+      0.7842
+     ]
+    }
+   ],
+   "frame_number": 2370
+  },
+  {
+   "file": "frame002400.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.984,
+     "bbox": [
+      0.2828,
+      0.1435,
+      0.6695,
+      0.7814
+     ]
+    }
+   ],
+   "frame_number": 2400
+  },
+  {
+   "file": "frame002430.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.984,
+     "bbox": [
+      0.2559,
+      0.137,
+      0.6763,
+      0.793
+     ]
+    }
+   ],
+   "frame_number": 2430
+  },
+  {
+   "file": "frame002460.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.2734,
+      0.1393,
+      0.6635,
+      0.7861
+     ]
+    }
+   ],
+   "frame_number": 2460
+  },
+  {
+   "file": "frame002490.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.3033,
+      0.1365,
+      0.6223,
+      0.793
+     ]
+    }
+   ],
+   "frame_number": 2490
+  },
+  {
+   "file": "frame002520.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.2882,
+      0.1374,
+      0.6359,
+      0.7875
+     ]
+    }
+   ],
+   "frame_number": 2520
+  },
+  {
+   "file": "frame002550.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.271,
+      0.1347,
+      0.6531,
+      0.7921
+     ]
+    }
+   ],
+   "frame_number": 2550
+  },
+  {
+   "file": "frame002580.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.979,
+     "bbox": [
+      0.3135,
+      0.1379,
+      0.6294,
+      0.7888
+     ]
+    }
+   ],
+   "frame_number": 2580
+  },
+  {
+   "file": "frame002610.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.978,
+     "bbox": [
+      0.2744,
+      0.1328,
+      0.725,
+      0.7912
+     ]
+    }
+   ],
+   "frame_number": 2610
+  },
+  {
+   "file": "frame002640.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.2432,
+      0.1282,
+      0.6731,
+      0.7893
+     ]
+    }
+   ],
+   "frame_number": 2640
+  },
+  {
+   "file": "frame002670.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.2716,
+      0.1254,
+      0.6651,
+      0.7912
+     ]
+    }
+   ],
+   "frame_number": 2670
+  },
+  {
+   "file": "frame002700.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.973,
+     "bbox": [
+      0.2033,
+      0.1263,
+      0.694,
+      0.7921
+     ]
+    }
+   ],
+   "frame_number": 2700
+  },
+  {
+   "file": "frame002730.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.1851,
+      0.13,
+      0.7109,
+      0.787
+     ]
+    }
+   ],
+   "frame_number": 2730
+  },
+  {
+   "file": "frame002760.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.977,
+     "bbox": [
+      0.1614,
+      0.1324,
+      0.7388,
+      0.787
+     ]
+    }
+   ],
+   "frame_number": 2760
+  },
+  {
+   "file": "frame002790.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.1539,
+      0.1328,
+      0.7546,
+      0.7879
+     ]
+    }
+   ],
+   "frame_number": 2790
+  },
+  {
+   "file": "frame002820.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.1807,
+      0.1374,
+      0.719,
+      0.7787
+     ]
+    }
+   ],
+   "frame_number": 2820
+  },
+  {
+   "file": "frame002850.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.1591,
+      0.1333,
+      0.7273,
+      0.787
+     ]
+    }
+   ],
+   "frame_number": 2850
+  },
+  {
+   "file": "frame002880.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.973,
+     "bbox": [
+      0.1403,
+      0.1421,
+      0.7203,
+      0.7749
+     ]
+    }
+   ],
+   "frame_number": 2880
+  },
+  {
+   "file": "frame002910.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.1658,
+      0.1333,
+      0.676,
+      0.781
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.02,
+     "bbox": [
+      0.2825,
+      0.5124,
+      0.0942,
+      0.0912
+     ]
+    }
+   ],
+   "frame_number": 2910
+  },
+  {
+   "file": "frame002940.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.966,
+     "bbox": [
+      0.1265,
+      0.1249,
+      0.6364,
+      0.7893
+     ]
+    }
+   ],
+   "frame_number": 2940
+  },
+  {
+   "file": "frame002970.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.973,
+     "bbox": [
+      0.1567,
+      0.1287,
+      0.5843,
+      0.7842
+     ]
+    }
+   ],
+   "frame_number": 2970
+  },
+  {
+   "file": "frame003000.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.972,
+     "bbox": [
+      0.1307,
+      0.1347,
+      0.6132,
+      0.7837
+     ]
+    }
+   ],
+   "frame_number": 3000
+  },
+  {
+   "file": "frame003030.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.1627,
+      0.137,
+      0.652,
+      0.774
+     ]
+    }
+   ],
+   "frame_number": 3030
+  },
+  {
+   "file": "frame003060.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.1971,
+      0.1296,
+      0.6239,
+      0.7791
+     ]
+    }
+   ],
+   "frame_number": 3060
+  },
+  {
+   "file": "frame003090.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.1736,
+      0.1328,
+      0.6932,
+      0.7731
+     ]
+    }
+   ],
+   "frame_number": 3090
+  },
+  {
+   "file": "frame003120.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.978,
+     "bbox": [
+      0.1476,
+      0.1291,
+      0.7427,
+      0.7782
+     ]
+    }
+   ],
+   "frame_number": 3120
+  },
+  {
+   "file": "frame003150.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.967,
+     "bbox": [
+      0.0807,
+      0.1203,
+      0.7919,
+      0.7958
+     ]
+    }
+   ],
+   "frame_number": 3150
+  },
+  {
+   "file": "frame003180.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.139,
+      0.1263,
+      0.7213,
+      0.8101
+     ]
+    }
+   ],
+   "frame_number": 3180
+  },
+  {
+   "file": "frame003210.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.983,
+     "bbox": [
+      0.1419,
+      0.1106,
+      0.6903,
+      0.812
+     ]
+    }
+   ],
+   "frame_number": 3210
+  },
+  {
+   "file": "frame003240.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1479,
+      0.1101,
+      0.7546,
+      0.8157
+     ]
+    }
+   ],
+   "frame_number": 3240
+  },
+  {
+   "file": "frame003270.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.977,
+     "bbox": [
+      0.119,
+      0.1166,
+      0.6718,
+      0.8
+     ]
+    }
+   ],
+   "frame_number": 3270
+  },
+  {
+   "file": "frame003300.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.979,
+     "bbox": [
+      0.1992,
+      0.1175,
+      0.5815,
+      0.7962
+     ]
+    }
+   ],
+   "frame_number": 3300
+  },
+  {
+   "file": "frame003330.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1703,
+      0.1083,
+      0.652,
+      0.8069
+     ]
+    }
+   ],
+   "frame_number": 3330
+  },
+  {
+   "file": "frame003360.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.975,
+     "bbox": [
+      0.2557,
+      0.1125,
+      0.6156,
+      0.7972
+     ]
+    }
+   ],
+   "frame_number": 3360
+  },
+  {
+   "file": "frame003390.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.977,
+     "bbox": [
+      0.171,
+      0.1129,
+      0.6111,
+      0.8027
+     ]
+    }
+   ],
+   "frame_number": 3390
+  },
+  {
+   "file": "frame003420.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.976,
+     "bbox": [
+      0.1895,
+      0.1143,
+      0.582,
+      0.8041
+     ]
+    }
+   ],
+   "frame_number": 3420
+  },
+  {
+   "file": "frame003450.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.957,
+     "bbox": [
+      0.1815,
+      0.1152,
+      0.6372,
+      0.8023
+     ]
+    }
+   ],
+   "frame_number": 3450
+  },
+  {
+   "file": "frame003480.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.974,
+     "bbox": [
+      0.2411,
+      0.1138,
+      0.7406,
+      0.8037
+     ]
+    }
+   ],
+   "frame_number": 3480
+  },
+  {
+   "file": "frame003510.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.971,
+     "bbox": [
+      0.1335,
+      0.1074,
+      0.7276,
+      0.8092
+     ]
+    }
+   ],
+   "frame_number": 3510
+  },
+  {
+   "file": "frame003540.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.974,
+     "bbox": [
+      0.1492,
+      0.1069,
+      0.7096,
+      0.8111
+     ]
+    }
+   ],
+   "frame_number": 3540
+  },
+  {
+   "file": "frame003570.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.977,
+     "bbox": [
+      0.1414,
+      0.1037,
+      0.6729,
+      0.8199
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.022,
+     "bbox": [
+      0.0,
+      0.4634,
+      0.0192,
+      0.2726
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.012,
+     "bbox": [
+      0.0,
+      0.5004,
+      0.0197,
+      0.4995
+     ]
+    }
+   ],
+   "frame_number": 3570
+  },
+  {
+   "file": "frame003600.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.982,
+     "bbox": [
+      0.1377,
+      0.1092,
+      0.7049,
+      0.8064
+     ]
+    }
+   ],
+   "frame_number": 3600
+  },
+  {
+   "file": "frame003630.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.97,
+     "bbox": [
+      0.1619,
+      0.1037,
+      0.8359,
+      0.8152
+     ]
+    }
+   ],
+   "frame_number": 3630
+  },
+  {
+   "file": "frame003660.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.964,
+     "bbox": [
+      0.1752,
+      0.081,
+      0.8234,
+      0.8416
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.783,
+     "bbox": [
+      0.0,
+      0.2648,
+      0.0658,
+      0.7342
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.38,
+     "bbox": [
+      0.9057,
+      0.0069,
+      0.0942,
+      0.9273
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.035,
+     "bbox": [
+      0.9054,
+      0.0013,
+      0.0945,
+      0.412
+     ]
+    }
+   ],
+   "frame_number": 3660
+  },
+  {
+   "file": "frame003690.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.981,
+     "bbox": [
+      0.2755,
+      0.3208,
+      0.7231,
+      0.6787
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.952,
+     "bbox": [
+      0.0,
+      0.5824,
+      0.1622,
+      0.4171
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.005,
+     "bbox": [
+      0.8218,
+      0.4462,
+      0.0773,
+      0.0222
+     ]
+    }
+   ],
+   "frame_number": 3690
+  },
+  {
+   "file": "frame003720.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.3489,
+      0.4768,
+      0.6502,
+      0.5226
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.95,
+     "bbox": [
+      0.0,
+      0.7375,
+      0.227,
+      0.262
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.005,
+     "bbox": [
+      0.9166,
+      0.6087,
+      0.0833,
+      0.3884
+     ]
+    }
+   ],
+   "frame_number": 3720
+  },
+  {
+   "file": "frame003750.jpg",
+   "detections": [
+    {
+     "category": "1",
+     "conf": 0.98,
+     "bbox": [
+      0.3513,
+      0.4763,
+      0.6481,
+      0.5231
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.948,
+     "bbox": [
+      0.0,
+      0.7379,
+      0.2221,
+      0.2615
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.006,
+     "bbox": [
+      0.0002,
+      0.3759,
+      0.2218,
+      0.6231
+     ]
+    },
+    {
+     "category": "1",
+     "conf": 0.005,
+     "bbox": [
+      0.9182,
+      0.6203,
+      0.0817,
+      0.3791
+     ]
+    }
+   ],
+   "frame_number": 3750
+  }
+ ],
+ "detection_categories": {
+  "1": "animal",
+  "2": "person",
+  "3": "vehicle"
+ },
+ "info": {
+  "detection_completion_time": "2026-11-27 08:41:28",
+  "format_version": "1.4",
+  "detector": "md_v1000.0.0-redwood.pt",
+  "detector_metadata": {
+   "url": "https://github.com/agentmorris/MegaDetector/releases/download/v1000.0/md_v1000.0.0-redwood.pt",
+   "normalized_typical_inference_speed": 1.0,
+   "md5": "74474b3aec9cf1a990da38b37ddf9197",
+   "megadetector_version": "v1000.0.0-redwood"
+  },
+  "custom_metadata": {
+   "video_frame_rate": 29.968135953266064
+  }
+ }
+}
