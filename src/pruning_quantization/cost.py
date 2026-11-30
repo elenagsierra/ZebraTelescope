@@ -3,6 +3,7 @@
 import copy
 import time
 
+import prune
 import quantize
 import torch
 from torch import nn
@@ -87,3 +88,32 @@ def cost_metrics(model, img, device, bits=32, float_blocks=(), timing=True):
         out["lat_fp16_ms"] = measure_latency(m, x.half()) * 1e3
         out["throughput"] = 32 / measure_latency(m, torch.rand(32, 3, img, img, device=device).half(), 5, 20)
     return out
+
+
+def scan_savings(model, size=64):
+    """
+    Share of the conv MACs that each step of the sensitivity scans removes, which is the same at every input size. Fine-grained
+    rows count the MACs of the zeroed weights.
+    :param size: input size; 64 is the largest stride, so every conv's MACs scale exactly with image area
+    :return: rows (kind, unit, ratio, saved)
+    """
+    x = torch.rand(1, 3, size, size, device=next(model.parameters()).device)
+
+    def conv_macs(m):
+        return {n: macs for n, (macs, _) in get_conv_macs(m, x).items()}
+
+    macs = conv_macs(model)
+    total = sum(macs.values())
+    rows = []
+    for name, conv in prune.fine_layers(model).items():
+        n = conv.weight.numel()
+        rows += [{"kind": "fine", "unit": name, "ratio": r, "saved": macs[name] * round(n * r) / n / total} for r in prune.SCAN_RATIOS]
+    for i, j in prune.backbone_bottlenecks(model):
+        saved = sum(v for name, v in macs.items() if name.startswith(f"model.{i}.m.{j}."))
+        rows.append({"kind": "depth", "unit": f"{i}.{j}", "ratio": 1.0, "saved": saved / total})
+    for i in prune.scan_blocks(model):
+        for r in prune.SCAN_RATIOS:
+            pruned = prune.channel_prune(copy.deepcopy(model), x, "l2", block_ratios={i: r})  # the same prune as the channel scan
+            rows.append({"kind": "channel", "unit": i, "ratio": r, "saved": 1 - sum(conv_macs(pruned).values()) / total})
+            print(f"MACs scan: block {i} ratio {r} saves {rows[-1]['saved']:.4f}")
+    return rows

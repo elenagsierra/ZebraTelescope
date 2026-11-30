@@ -76,6 +76,7 @@ sbatch --array=0-3 --export=ALL,TASKS=4 jobs/e5.sh     # fewer array tasks (each
 | E3c | `e3c.sh` | Channel vs depth vs channel+depth pruning at matched MACs; fine-grained pruning (magnitude, Wanda) at matched non-zero parameters | E3b |
 | E3d | `e3d.sh` | One-shot vs iterative pruning | E3c |
 | E3e | `e3e.sh` | Runs the best pruning recipe at 1280 / 960 / 640 × 20–80%, 15-epoch fine-tuning | E3d |
+| E3e-pre | `e3e_pre.sh` | The E3e models evaluated right after pruning, to measure what fine-tuning recovers | E3d |
 | E4a | `e4a.sh` | FP16, and INT8 post-training quantization (PTQ) across weight granularity × calibration method × calibration-set size | data |
 | E4b | `e4b.sh` | Per-block INT8 sensitivity, tests keeping k most sensitive blocks in FP16 | E4a |
 | E4c | `e4c.sh` | Quantization-aware training on PTQ unpruned redwood | E4b |
@@ -84,6 +85,30 @@ sbatch --array=0-3 --export=ALL,TASKS=4 jobs/e5.sh     # fewer array tasks (each
 
 Scripts that use an earlier step choose the best model to test on with `python results_csv.py best`, through the highest val mAP@[.5:.95], averaged over `val_serengeti` and `val_gzcd`.
 Pruning configurations are compared at matched cost, interpolated at 2×, 3×, and 4× fewer MACs than the unpruned model.
+
+**Scan limitation:** the E3a channel scans prune without fine-tuning, and the L2 criterion removes channels with near-zero weights but large BN biases, whose constant output later layers rely on.
+Torch-Pruning deletes these channels without moving their constant output into the next layer's bias.
+This makes blocks 1–6 look much more sensitive than they are (blocks 2 and 4 drop to near-zero mAP at 10%), which likely hurts the sensitivity-based ratios in E3b.
+Fine-tuned runs (E3b–E3e) recover from this, so the final models are not affected.
+Also, at 90% Torch-Pruning can prune only part of a block, likely because of the rounding to multiples of 8 (block 2 at 90% prunes only `cv3`, 160 → 8 channels), so those points don't match the rest of the scan.
+
+## Figures
+
+`plots.ipynb` makes every figure in `results/figures/` from `results/results.csv`.
+It also writes `results/pareto_frontier.md`, which summarizes the methods, the result of each experiment, the Pareto frontier models, and recall by box size.
+
+- **`pareto_<eval set>.png`:** test mAP (with 95% CIs) against GMACs, GBitOPs, and size for the MDv1000 models, pruned redwood, and their INT8 versions, with the Pareto frontier.
+  Color shows the precision (FP32, INT8 PTQ, INT8 QAT) and shape shows the model family.
+- **`box_size_<eval set>.png`:** precision (top) and recall (bottom) for tiny, small, medium, and large boxes against GMACs.
+  Dashed lines join the same model at 640, 960, and 1280 px, showing that smaller inputs mostly cost recall on small and tiny animals.
+- **`e3b_criteria.png`:** val mAP against GMACs for each pruning criterion, with uniform and sensitivity ratios, and the 2×, 3×, and 4× budgets used to pick the winner.
+- **`e3c_granularity.png`:** val mAP of channel, depth, channel + depth, and fine-grained pruning, against GMACs and against non-zero parameters.
+  Depth pruning loses little mAP but can't reach 2× fewer MACs, and fine-grained pruning removes no MACs on dense hardware.
+- **`finetune_gain.png`:** val mAP of the E3e pruned models right after pruning and after fine-tuning, per input size, with the gain labeled.
+  Unpruned redwood with and without the same fine-tuning (E2) shows how much of the gain comes from fine-tuning alone.
+- **`quantization_cost.png`:** FP32, INT8 PTQ, and INT8 QAT val mAP for every model, showing what INT8 costs and how much QAT recovers.
+- **`scan_redwood_<px>_<kind>.png`:** the sensitivity scans, with mAP against pruning ratio for each block (`channel`) or 1×1 layer (`fine`), and the mAP change from dropping one block (`depth`) or keeping one block in FP16 (`quant`).
+  The `channel`, `fine`, and `depth` figures also show the GMACs each step removes, from `results/sensitivity/redwood_1280_macs.csv` (`sbatch jobs/scan_macs.sh`, CPU only).
 
 ## Run example
 

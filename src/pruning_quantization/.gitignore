@@ -9,8 +9,6 @@ results/*.backup.csv
 __pycache__/
 .ipynb_checkpoints/
 tests/
-PLAN.md
-plan_sketch.md
 references/
 .claude/
 .mcp.json

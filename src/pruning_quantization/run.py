@@ -42,7 +42,7 @@ def parse_args(argv):
     p.add_argument("--eval", help="comma-separated eval sets (default: every val / test / agree set)")
     p.add_argument("--no-eval", action="store_true")
     g = p.add_argument_group("sensitivity scans (E3a, E4b)")
-    g.add_argument("--scan", choices=["channel", "depth", "fine", "quant"])
+    g.add_argument("--scan", choices=["channel", "depth", "fine", "quant", "macs"], help="macs: the MACs each scan step removes")
     g = p.add_argument_group("pruning (E3)")
     g.add_argument("--prune", choices=["channel", "depth", "channel+depth", "fine"])
     g.add_argument("--criterion", choices=[*prune.CRITERIA, "magnitude"], help="channel: l1 ... bnscale; fine: magnitude or wanda")
@@ -125,6 +125,8 @@ def md_baseline(args, device):
 
 def scan(args, model, base, device):
     """Run a sensitivity scan and write its CSV."""
+    if args.scan == "macs":  # cost only, no evaluation
+        return results_csv.write_csv(scan_csv(args.out, base, args.img, args.scan), cost.scan_savings(model))
     scan_set = dataset.load_eval_set(args.data, "scan")
     images = evaluate.preprocess_md([scan_set.path(i) for i in scan_set.coco["images"]], model, args.img)
 

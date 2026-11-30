@@ -11,6 +11,7 @@ import math
 
 import torch
 import torchao.utils
+from litert_torch.quantize import pt2e_quantizer_utils
 from litert_torch.quantize.pt2e_quantizer import PT2EQuantizer, get_symmetric_quantization_config
 from torch import nn
 from torch.ao.quantization.fx import utils as ao_fx_utils
@@ -23,7 +24,7 @@ from torchao.quantization.pt2e import (
 )
 from torchao.quantization.pt2e.observer import MinMaxObserver
 from torchao.quantization.pt2e.quantize_pt2e import convert_pt2e, prepare_pt2e, prepare_qat_pt2e
-from torchao.quantization.pt2e.quantizer import QuantizationAnnotation
+from torchao.quantization.pt2e.quantizer import QuantizationAnnotation, SharedQuantizationSpec
 
 CALIB_METHODS = ("minmax", "p99.9", "p99.99")
 
@@ -218,7 +219,10 @@ def _is_observed(node):
 
 
 class YoloQuantizer(PT2EQuantizer):
-    """litert-torch's quantizer, plus SiLU's mul and residual adds (which it misses on torch 2.14), minus `float_blocks`."""
+    """
+    litert-torch's quantizer, plus SiLU's mul and residual adds (which it misses on torch 2.14), and YOLOv9's avg_pool2d and
+    SiLU-after-add and YOLOv9 / YOLO11 chunk and split (which it doesn't annotate to TFLite's int8 spec), minus `float_blocks`.
+    """
 
     def __init__(self, config, float_blocks=()):
         super().__init__()
@@ -239,19 +243,40 @@ class YoloQuantizer(PT2EQuantizer):
         model = super().annotate(model)
         act = self.global_config.output_activation
         todo = [n for n in model.graph.nodes if n.op == "call_function" and "quantization_annotation" not in n.meta]
+        for n in model.graph.nodes:
+            if in_blocks(module_name(n), self.float_blocks):
+                n.meta.pop("quantization_annotation", None)
+        todo = [n for n in todo if not in_blocks(module_name(n), self.float_blocks)]
+        for n in todo:  # chunk / split (YOLO11's C3k2, YOLOv9's ELAN): the halves keep their input's scale, as TFLite's SLICE
+            # does; otherwise the converter drops their requantization but keeps the consumers' int32 biases for it
+            if n.target in (torch.ops.aten.chunk.default, torch.ops.aten.split_with_sizes.default, torch.ops.aten.split.Tensor):
+                x = n.args[0]
+                inputs = {x: SharedQuantizationSpec(x) if _is_observed(x) else act}
+                n.meta["quantization_annotation"] = QuantizationAnnotation(input_qspec_map=inputs, _annotated=True)
+                for item in n.users:
+                    item.meta["quantization_annotation"] = QuantizationAnnotation(
+                        output_qspec=SharedQuantizationSpec((x, n)), _annotated=True
+                    )
+        for n in todo:  # residual adds; an input from a float block gets its own observer
+            if n.target == torch.ops.aten.add.Tensor and all(isinstance(a, torch.fx.Node) for a in n.args[:2]):
+                inputs = {a: act for a in n.args[:2] if not _is_observed(a)}
+                n.meta["quantization_annotation"] = QuantizationAnnotation(input_qspec_map=inputs, output_qspec=act, _annotated=True)
+        for n in todo:  # SiLU after an add (YOLOv9's RepConvN): litert gives sigmoid TFLite's fixed LOGISTIC scale only if its
+            # input was annotated before it, and it misses the add, so do it here
+            if _is_sigmoid(n) and _is_observed(n.args[0]):
+                fixed = pt2e_quantizer_utils.get_fixed_qparams_qspec(self.global_config)
+                n.meta["quantization_annotation"] = QuantizationAnnotation(output_qspec=fixed, _annotated=True)
         for n in todo:  # SiLU's mul: only its output needs a spec
             if n.target == torch.ops.aten.mul.Tensor:
                 sig, x = (n.args[1], n.args[0]) if _is_sigmoid(n.args[1]) else n.args[:2]
                 if _is_sigmoid(sig) and sig.args[0] is x and "quantization_annotation" in sig.meta:
                     n.meta["quantization_annotation"] = QuantizationAnnotation(output_qspec=act, _annotated=True)
-        for n in model.graph.nodes:
-            if in_blocks(module_name(n), self.float_blocks):
-                n.meta.pop("quantization_annotation", None)
-        for n in todo:  # residual adds; an input from a float block gets its own observer
-            is_add = n.target == torch.ops.aten.add.Tensor and all(isinstance(a, torch.fx.Node) for a in n.args[:2])
-            if is_add and not in_blocks(module_name(n), self.float_blocks):
-                inputs = {a: act for a in n.args[:2] if not _is_observed(a)}
-                n.meta["quantization_annotation"] = QuantizationAnnotation(input_qspec_map=inputs, output_qspec=act, _annotated=True)
+        for n in todo:  # avg_pool2d (YOLOv9's ADown): TFLite's int8 AVERAGE_POOL_2D needs its input's scale on its output
+            if n.target == torch.ops.aten.avg_pool2d.default:
+                x = n.args[0]
+                inputs = {x: SharedQuantizationSpec(x) if _is_observed(x) else act}
+                output = SharedQuantizationSpec((x, n))
+                n.meta["quantization_annotation"] = QuantizationAnnotation(input_qspec_map=inputs, output_qspec=output, _annotated=True)
         return model
 
 
