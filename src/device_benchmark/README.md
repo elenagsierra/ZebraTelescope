@@ -1,0 +1,70 @@
+# Pixel 6 latency of the compressed MegaDetector models
+
+Export the final models from `src/pruning_quantization` to `.tflite`, check they will run on a Pixel 6, measure their latency on the phone's CPU, GPU, and Tensor TPU, and check that their accuracy survives conversion.
+The target is ≥ 10 FPS (≤ 100 ms per frame).
+
+## Setup
+
+```bash
+uv sync --extra cuda --group baselines    # for GPUs; --extra cpu without one
+source .venv/bin/activate
+cd src/device_benchmark
+```
+
+The scripts import `src/pruning_quantization`'s modules and read its `models/` and `data/` (`--pq <folder>` points elsewhere).
+On the laptop, `bench.sh` needs only bash, adb (Android platform-tools), USB debugging on the phone, and the prebuilt Android arm64 `benchmark_model` (the classic TFLite / Interpreter API tool, nightly build of 7 Feb 2025):
+
+```bash
+curl -L -o benchmark_model https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model
+```
+
+It is the only prebuilt tool with the flags the run matrix needs (`--use_nnapi`, `--nnapi_accelerator_name`, `--xnnpack_force_fp16`); LiteRT's newer CompiledModel `benchmark_model` has neither NNAPI nor CPU FP16.
+Its runtime is older than the host's `ai-edge-litert` 2.3.0, which runs the accuracy checks.
+That doesn't affect which models load (every `.tflite` needs TFLite ≥ 2.9), but kernel speeds may differ slightly from a 2.3.0 build.
+
+## Models
+
+19 architectures, each the final model after post-pruning fine-tuning and QAT, exported as FP32 and INT8 (38 files):
+
+| Architecture | FP32 | INT8 |
+|---|---|---|
+| redwood 1280 / 960 / 640, unpruned | released weights | `e4c_qat_<img>.pt2` (3-epoch QAT) |
+| redwood, 20–80% of channels pruned (12) | `e3e_<img>_p<pct>.pt` (15-epoch fine-tune) | `e5_qat_<img>_p<pct>.pt2` (15-epoch QAT) |
+| spruce 640 | released weights | `e6_qat_spruce.pt2` (15-epoch QAT) |
+| cedar 640, larch 640, sorrel 960 | released weights | PTQ: per-channel, p99.99, 128 calibration images |
+
+Inputs are 16:9, for the DWARF 3 wide-angle camera's 1080p frames, padded as MegaDetector's default mode does: redwood 1344×768, 1024×576, 704×448; sorrel 992×576; spruce, cedar, and larch 672×384.
+Box decoding and NMS stay outside the `.tflite`, as in `src/pruning_quantization`.
+
+## Steps
+
+| Step | Where | Command | Output |
+|---|---|---|---|
+| Export | cluster or container (CPU) | `python export.py` or `sbatch jobs/export.sh` | `models/<arch>_{fp32,int8}.tflite` + `.json` |
+| Host mAP | cluster (GPU) | `sbatch jobs/eval_tflite.sh` | `results/tflite_eval.csv` |
+| Default sweep | laptop + phone | `BENCH=<benchmark_model> ./bench.sh` | `results/raw/*.txt` |
+| Short list | anywhere | `python parse_bench.py`, then pick settings | `results/pixel_latency.csv` |
+| Sustained runs | laptop + phone | `BENCH=<benchmark_model> ./bench.sh sustained short_list.txt` | `results/raw/sustained/*.txt` |
+| Analysis | anywhere | `python parse_bench.py`, then `plots.ipynb` | `results/pixel_sustained.csv`, `results/figures/` |
+
+- **Deploy checks** (`export.py`, also `python export.py --check <file>`): builtin ops only, static batch-1 shapes, no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under 2 GB, the output shapes box decoding expects, an int8 graph end to end with no saturated int32 bias, equal concat scales, and conv bias scales that match their inputs (INT8), and outputs that match the PyTorch model on two calibration images.
+  Results go in each `.json`; the script exits with 1 if any file fails.
+- **Default sweep:** each FP32 file on CPU FP32, CPU FP16 (XNNPACK force-FP16), and GPU FP16; each INT8 file on CPU INT8 and the Tensor TPU (NNAPI, `google-edgetpu`).
+  Phone latency is model inference only.
+  Decode + NMS is estimated on the host CPU at export (MegaDetector's post-processing on one image's outputs, detection threshold 0.3, median of 20 runs) as `postprocess_ms_host`; preprocessing isn't timed.
+  CPU runs use 4 threads; warm-up and run counts are `benchmark_model`'s defaults.
+  The phone stays plugged in over USB; an interrupted sweep resumes where it stopped.
+- **Sustained runs:** each short-list setting (`<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>` per line) runs for 5 minutes as ten 30 s calls, with the thermal status, skin and battery temperatures, and CPU/GPU frequencies read between calls, then a 5-minute cooldown.
+  Steady-state FPS is from the last 2 minutes.
+- **Host mAP:** each `.tflite` runs in the LiteRT interpreter on `test_serengeti` and `test_gzcd`, through MegaDetector's pipeline, against the same PyTorch model (FP32, or the INT8 fake-quant graph) at the same input; rows report both and `delta_mAP`, with 95% bootstrap intervals.
+
+## Results
+
+- `results/tflite_eval.csv`: one row per (file, eval set) with the `.tflite`'s accuracy columns, the reference's as `ref_*`, and `delta_mAP`.
+- `results/pixel_latency.csv`: one row per (file, path, precision) with `mean_ms`, `median_ms`, `std_ms`, `min_ms`, `max_ms`, `fps`, `memory_mb` (`benchmark_model`'s memory footprint growth over the run; its monitored peak is left off because the polling thread can affect timings), `delegated_nodes` / `total_nodes` (the GPU and TPU can take part of the graph), `error` if the run failed, and from the model's `.json`: `macs` (16:9 input) and `postprocess_ms_host`.
+- `results/pixel_sustained.csv`: one row per 30 s window with its latency, and the thermal status, skin and battery temperatures (°C), and CPU/GPU frequencies at its start and end.
+- `plots.ipynb`: mAP against Pixel latency per path, with the 10 FPS line and the frontier; Pixel latency against GMACs per path; and latency over time for the sustained runs.
+
+## Tests
+
+`pytest src/device_benchmark/tests` from the repository root (local only, like `src/pruning_quantization/tests`, whose tiny model and synthetic data they reuse): input shapes and preprocessing, export and deploy checks of a tiny redwood-architecture model (QAT and PTQ), host evaluation, and `bench.sh` with a fake adb.

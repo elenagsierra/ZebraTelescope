@@ -27,6 +27,9 @@ We plan to use linear quantization as our technique, as it targets speeding up c
 After pruning and quantization, we will fine-tune the compressed model on the same GZCD and LILA camera trap images used for distillation.
 For quantized models, this fine-tuning will use quantization-aware training.
 
+## device_benchmark/
+Code to export pruned and quantized models as .tflite files, and testing script to benchmark latency on Pixel 6 using Android SDK
+
 ## device_deployment/
 Pixel 6 apps and telescope control logic to put the final models on
 

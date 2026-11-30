@@ -1,0 +1,10 @@
+# exported models and logs; local-only tests, planning notes, and tool settings
+models/
+jobs/logs/*
+!jobs/logs/.gitkeep
+results/*.lock
+__pycache__/
+.ipynb_checkpoints/
+tests/
+.claude/
+results/*.backup.csv

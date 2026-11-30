@@ -44,5 +44,5 @@ url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
 [tool.pytest.ini_options]
-pythonpath = ["src/pruning_quantization"]
-testpaths = ["src/pruning_quantization/tests"]
+pythonpath = ["src/pruning_quantization", "src/device_benchmark"]
+testpaths = ["src/pruning_quantization/tests", "src/device_benchmark/tests"]

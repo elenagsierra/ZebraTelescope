@@ -1,0 +1,147 @@
+# Pixel 6 latency benchmarking of the compressed MegaDetector models
+
+## Context
+
+`src/pruning_quantization` has finished E0–E6 on the A100, and its final models are saved in `src/pruning_quantization/models/`.
+Its PLAN.md deferred Pixel export and on-device latency to later; this plan does that part.
+Goal: Pixel 6 latency on CPU, GPU, and Tensor TPU for every final model, plus a check that the `.tflite` files keep their accuracy.
+Target: ≥ 10 FPS, i.e. ≤ 100 ms per frame.
+The phone app and telescope control (the teammates' `src/device_deployment/`) are out of scope.
+
+## Decisions (checked with the user, 2026-11-30)
+
+### Models
+
+- 19 architectures, each exported as FP32 and INT8 (38 `.tflite` files).
+- Each is the final model after its post-pruning fine-tune and post-quantization QAT (checked against `results.csv`).
+  Paths are relative to `src/pruning_quantization/models/`.
+
+  | Architecture | FP32 | INT8 |
+  |---|---|---|
+  | redwood 1280/960/640, unpruned | released weights (`mdv1000/`) | `e4c_qat_<img>.pt2` (3-epoch QAT) |
+  | redwood pruned (12) | `e3e_<img>_p<pct>.pt` (15-epoch fine-tune) | `e5_qat_<img>_p<pct>.pt2` (15-epoch QAT) |
+  | spruce | released weights | `e6_qat_spruce.pt2` (15-epoch QAT) |
+  | cedar, larch, sorrel | released weights | PTQ with `e6_ptq_<name>`'s settings (per-channel, p99.99, 128 calib images) |
+
+- Unpruned FP32 models use the released weights, not the E2 fine-tuned controls.
+- cedar, larch, and sorrel end at PTQ because PLAN.md §5 gives YOLOv9 / YOLO11 no QAT.
+- **Quantizer fixes found by the deploy checks (2026-11-30)**, in `pruning_quantization/quantize.py`'s `YoloQuantizer`, so the YOLOv9 / YOLO11 INT8 graphs follow the TFLite int8 spec:
+  - `avg_pool2d` (YOLOv9's ADown) shares its input's scale (otherwise cedar's .tflite doesn't convert).
+  - A SiLU after an add (YOLOv9's RepConvN) gets LOGISTIC's fixed 1/256 output scale (otherwise cedar's .tflite doesn't load).
+  - `chunk` / `split` outputs (YOLO11's C3k2, YOLOv9's ELAN) share their input's scale; otherwise the converter drops the halves' requantization but keeps the consumer convs' int32 biases for it (sorrel lost 0.21–0.24 mAP, larch ~0.01, cedar ~0.01).
+  - None changes YOLOv5 models (redwood, spruce): bit-identical INT8 outputs with the committed quantizer.
+  - `e6_ptq_cedar` was re-run after the first two fixes (mAP changed by ≤ 0.0023); E6 PTQ for cedar, larch, and sorrel is re-run after the split fix.
+- PTQ calibration images are letterboxed to the fixed 16:9 deploy shape, as the phone model sees them.
+
+### Input shape
+
+- 16:9, from the DWARF 3 wide-angle camera (1080p, proposal §3).
+- Padded as MegaDetector's default mode does: resize so the long side is the model size, then pad each dimension to ⌈dim / stride + 0.5⌉ × stride, using the model's max stride (as the pruning pipeline does).
+
+  | Model | Stride | W×H |
+  |---|---|---|
+  | redwood 1280 / 960 / 640 | 64 | 1344×768, 1024×576, 704×448 |
+  | sorrel 960 | 32 | 992×576 |
+  | spruce, cedar, larch 640 | 32 | 672×384 |
+
+- MACs are re-measured at these shapes.
+- Test images of other aspect ratios are resized to fit inside the frame's resized area (e.g. 1280×720), then padded to the same shape.
+
+### On-device measurement
+
+- **Harness:** LiteRT's prebuilt Android `benchmark_model`, driven over adb from the user's laptop, with its default warm-up and run counts.
+  It times model inference only; preprocessing, box decoding, and NMS aren't timed on the phone.
+- **Decode + NMS:** estimated on the host CPU at export, through MegaDetector's own post-processing (`generate_detections_one_batch` on one image's raw outputs: `quantize.decode`, NMS, box rescaling), detection threshold 0.3, median of 20 runs; stored as `postprocess_ms_host`.
+  End-to-end FPS for the finalists comes from the teammates' app.
+- **Runtime:** the host runs LiteRT 2.3.0 (`ai-edge-litert`, pinned by `litert-torch` 0.10 and `ai-edge-quantizer` 0.10.1).
+  The phone runs the prebuilt classic TFLite `benchmark_model` for Android arm64, nightly build of 7 Feb 2025 (`https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model`); decided 2026-11-30.
+  No prebuilt 2.3.0 build of the classic tool exists, and LiteRT's current CompiledModel `benchmark_model` has no NNAPI or CPU-FP16 flags.
+  Every exported `.tflite` needs TFLite ≥ 2.9 (`min_runtime_version`), so all load; phone kernel speeds may differ slightly from a 2.3.0 build.
+  Building the classic tool from the LiteRT v2.3.0 source (Bazel + Android NDK) would match versions exactly, at the cost of setup.
+  LiteRT's newer Google Tensor NPU path supports only Tensor G3–G6, so NNAPI is the Pixel 6's only TPU route.
+- **Run matrix (5 runs × 19 architectures = 95):**
+
+  | Path | Precisions |
+  |---|---|
+  | CPU (XNNPACK, 4 threads) | FP32, FP16, INT8 |
+  | GPU (Mali-G78 delegate) | FP16 |
+  | Tensor TPU (NNAPI, `google-edgetpu`) | INT8 |
+
+- **FP16:** no separate file; the FP32 `.tflite` runs in FP16 at runtime (XNNPACK force-FP16 on CPU, the GPU delegate's default precision).
+  Plots show FP16 points with the FP32 file's host mAP (E4a: FP16 matched FP32).
+- **Sustained runs:** after the default sweep, the user picks a short list of (model, path, precision) settings.
+  Each runs for 5 minutes as ten back-to-back 30 s calls; each call reloads the model, leaving a gap of up to a few seconds.
+  Recorded per 30 s window: mean latency, plus the Android thermal status, skin and battery temperatures, and CPU/GPU frequencies at the window's start and end.
+  Steady-state FPS is taken from the last 2 minutes.
+  5-minute cooldown between runs.
+- **Phone setup:** plugged in over USB (and charging) for all runs, default sweep and sustained.
+
+### Correctness
+
+- **Deploy checks** at export, with the host build of the phone's runtime: builtin ops only, static batch-1 shapes, no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under the 2 GB flatbuffer limit, the output shapes box decoding expects; for INT8, an int8 graph end to end with no saturated int32 bias, equal concat scales, and each conv's bias scale = input scale × weight scale.
+  YOLO11's attention (BATCH_MATMUL, SOFTMAX in larch and sorrel) stays float, as in E6, and is reported by the int8-graph check; accepted (2026-11-30), so larch and sorrel INT8 are mixed precision, and their TPU runs show any CPU fallback as delegated < total nodes.
+- **Numeric check** at export, on 2 calibration images: FP32 within 1e-3 of PyTorch (relative); INT8 within 4 output quantization steps of the fake-quant graph on average.
+  Single INT8 values can differ by tens of steps: TFLite's fixed-point requantization rounds a step differently, and coarse scales before sigmoid amplify it layer by layer (spruce: 1.8 steps on average, with mAP within 0.002 of fake-quant).
+- **Host mAP** of every `.tflite` (FP32 and INT8) with the LiteRT interpreter on `test_serengeti` and `test_gzcd`.
+- Reference: the same PyTorch model (FP32 `.pt`, or the INT8 `.pt2`) letterboxed to the same fixed 16:9 shape.
+- Reported as ΔmAP with bootstrap CIs (`evaluate.score`); no pass/fail threshold.
+- **Results (2026-11-30):** FP32 |ΔmAP| ≤ 0.0003 for all 19; INT8 |ΔmAP| ≤ 0.003 for the 16 YOLOv5 architectures, cedar, and larch.
+  Sorrel INT8 loses 0.032 / 0.033 (test_serengeti / test_gzcd) to rounding differences that build up layer by layer (no structural mismatch left after the split fix); accepted, and the phone plots use each `.tflite`'s own mAP, so this shows in sorrel's INT8 point.
+  Cedar INT8 averages 4.09 output steps from fake-quant (over the 4-step tripwire) but its mAP matches (+0.0012 / −0.0014), so the flag is rounding noise.
+
+### Code location and jobs
+
+- New folder `src/device_benchmark/`; its `.gitignore` mirrors `pruning_quantization` (tests and PLAN.md local-only).
+- `.tflite` files in its gitignored `models/` (about 5 GB on the quota-limited `/work`).
+- The official files come from `jobs/export.sh` on the cluster (CPU only: 8 CPUs, 64 GB, 1 day, no GPU).
+- `jobs/eval_tflite.sh`: 1 A100 (for the PyTorch references), 8 CPUs, 64 GB, 1 day.
+- The root `pyproject.toml` adds `src/device_benchmark` to pytest's pythonpath and testpaths.
+
+## Code (`src/device_benchmark/`)
+
+Thin wrappers around `src/pruning_quantization` modules, which stay unchanged.
+
+```
+src/device_benchmark/
+  export.py  eval_tflite.py  bench.sh  parse_bench.py  plots.ipynb  README.md
+  jobs/export.sh  jobs/eval_tflite.sh  jobs/logs/
+  tests/conftest.py  tests/test_benchmark.py
+  models/    # gitignored: <name>.tflite, <name>.json, PTQ <name>_int8.pt2
+  results/   # tflite_eval.csv, pixel_latency.csv, pixel_sustained.csv, raw/, figures/
+```
+
+- **`export.py`:** source model → `models/<name>.tflite` + `models/<name>.json` (input and output shapes, stride, decoding constants, MACs, deploy-check results); exits with 1 if a check fails; `--check <file>` checks an existing file.
+  - FP32: `litert_torch.convert(quantize.RawModel(model), (example,))`, with `example` at the fixed shape.
+  - INT8 from QAT: `load_qat` (`checkpoints.load_exported`, plus loading GPU-saved `.pt2` files on a CPU-only machine) → `quantize.to_tflite`.
+  - INT8 PTQ (cedar, larch, sorrel): `quantize.ptq` on the 128 calibration images → `quantize.to_tflite`; the converted graph is saved as `models/<name>_int8.pt2` as the mAP reference.
+  - `preprocess_fixed`: MegaDetector's resize, then MegaDetector's (YOLOv5's) `letterbox(..., auto=False, scaleup=False)` to the fixed shape, in MegaDetector's preprocessing dict.
+- **`eval_tflite.py`:** host mAP → `results/tflite_eval.csv`; `--limit N` for a quick printed check.
+  - `TFLiteModel` (`nn.Module`): the LiteRT interpreter one image at a time, then `quantize.decode`; it replaces the model in a copy of MegaDetector's detector, so YOLOv9 / YOLO11 heads keep MegaDetector's handling.
+  - Scored with `evaluate.evaluate` against the same-shape PyTorch reference; one row per (file, eval set) with `ref_*` metrics and `delta_mAP`.
+- **`bench.sh`** (laptop, bash 3.2 + adb): the default sweep (resumable) and `bench.sh sustained <list>`.
+  Flags to confirm with `--help` in step 0: `--num_threads=4`, `--use_xnnpack=true`, `--xnnpack_force_fp16=true`, `--use_gpu=true`, `--use_nnapi=true --nnapi_accelerator_name=google-edgetpu`, `--min_secs=30 --max_secs=30`.
+- **`parse_bench.py`:** logs → `results/pixel_latency.csv` (mean/median/std/min/max ms, FPS, memory MB as `benchmark_model`'s overall memory footprint growth, since its monitored peak needs a polling thread that can affect timings, delegated vs total nodes, error, and from each `.json` MACs and `postprocess_ms_host`) and `results/pixel_sustained.csv` (per window: latency, thermal status, temperatures, frequencies).
+  The log line formats are to be confirmed on the phone in step 0.
+- **`plots.ipynb`:** `.tflite` mAP (16:9) against Pixel latency, one panel per path, with 95% CI error bars, the 100 ms line, and the frontier; Pixel latency against GMACs (16:9 input) per path; latency over time and steady-state FPS for the sustained runs.
+
+## Steps
+
+0. **Checks:**
+   - Done in the container (2026-11-30): unit tests pass (16); real exports pass every deploy check (spruce, redwood 1280, redwood 1280 p20, and the rest in progress); quick host mAP on 100 images per set for spruce: FP32 Δ 0.000, INT8 Δ −0.002 / −0.000.
+   - Laptop: adb and the prebuilt Android arm64 `benchmark_model` (see Runtime).
+   - Phone: export spruce, run its 5 settings, confirm the flags and log formats, and check that NNAPI lists `google-edgetpu`.
+1. **Export** all 38 files: `jobs/export.sh` on the cluster.
+2. **Host mAP:** `jobs/eval_tflite.sh`.
+3. **Default sweep:** copy `models/` to the laptop, run `bench.sh`, copy `results/raw/` back.
+4. **Short list:** `parse_bench.py`; the user picks the sustained-run settings from `pixel_latency.csv`.
+5. **Sustained runs:** `bench.sh sustained <list>` on the laptop, copy the logs back, `parse_bench.py`, then `plots.ipynb`.
+
+## Verification
+
+- `tests/test_benchmark.py` (reuses `pruning_quantization/tests`' tiny redwood-architecture model and synthetic data):
+  - The 16:9 shapes; the 19 architectures and their sources.
+  - Fixed-shape preprocessing: a box on a 16:9, a 4:3, and a portrait image lands where MegaDetector's rescaling expects it and maps back; a DWARF 3 frame matches MegaDetector's own letterbox exactly.
+  - Export of a QAT `.pt2` and a PTQ rebuild: every deploy check passes; FP32 within 1e-4; INT8 within two output steps (the E0 tolerance, which holds for the tiny model); the checks report wrong output shapes and wrong outputs.
+  - `TFLiteModel` matches the PyTorch model's decoding; `eval_tflite.py` writes and skips rows.
+  - `bench.sh` with a fake adb: the run matrix and flags, resuming, and sustained windows; `parse_bench.py` on its logs.
+- ruff format + check on new files.
