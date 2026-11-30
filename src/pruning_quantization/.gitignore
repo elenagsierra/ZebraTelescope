@@ -1,0 +1,16 @@
+# generated data, checkpoints, and logs; local-only tests, planning notes, references, and tool settings
+data/
+models/
+jobs/logs/*
+!jobs/logs/.gitkeep
+results/e0/
+results/*.lock
+results/*.backup.csv
+__pycache__/
+.ipynb_checkpoints/
+tests/
+PLAN.md
+plan_sketch.md
+references/
+.claude/
+.mcp.json

@@ -1,0 +1,48 @@
+[project]
+name = "zebratelescope"
+version = "0.1.0"
+description = "Compressing MegaDetector for real-time zebra detection on a Pixel 6"
+requires-python = "==3.11.*"
+dependencies = [
+    # brings the YOLOv5 snapshot (ultralytics-yolov5==0.1.1)
+    "megadetector==10.0.28",
+    # runtime imports of the YOLOv5 snapshot that it doesn't declare
+    "pyyaml",
+    "seaborn",
+    "pycocotools",
+    "torchprofile",
+    "pandas",
+    "matplotlib",
+    "tqdm",
+    "torch-pruning==1.6.1",
+    "litert-torch==0.10.0",
+    "torchao",
+    "ai-edge-litert",
+]
+
+# Pick one: `--extra cpu` in the container (no GPU), `--extra cuda` on the cluster.
+# litert-torch 0.10 requires torch < 2.15.
+[project.optional-dependencies]
+cpu = ["torch>=2.14,<2.15", "torchvision>=0.29,<0.30"]
+cuda = ["torch>=2.14,<2.15", "torchvision>=0.29,<0.30"]
+
+[dependency-groups]
+dev = ["pytest", "pypdf", "ipykernel"]
+baselines = ["ultralytics", "yolov9pip"]
+
+[tool.uv]
+package = false
+conflicts = [[{ extra = "cpu" }, { extra = "cuda" }]]
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", extra = "cpu" }]
+torchvision = [{ index = "pytorch-cpu", extra = "cpu" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.pytest.ini_options]
+pythonpath = ["src/pruning_quantization"]
+testpaths = ["src/pruning_quantization/tests"]
