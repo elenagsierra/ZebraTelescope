@@ -36,7 +36,7 @@ for video in inputs:
     relative = video.resolve().relative_to(videos)
     output = output_dir / relative.parent / f"{video.stem}.detections.mp4"
     options = ProcessVideoOptions()
-    options.model_file = str(library / "md_v1000.0.0-redwood.pt")
+    options.model_file = str(library.parent / "md_v1000.0.0-redwood.pt")
     options.input_video_file = str(video)
     options.render_output_video = True
     options.rendering_confidence_threshold = 0.3
