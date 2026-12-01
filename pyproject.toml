@@ -27,7 +27,7 @@ cpu = ["torch>=2.14,<2.15", "torchvision>=0.29,<0.30"]
 cuda = ["torch>=2.14,<2.15", "torchvision>=0.29,<0.30"]
 
 [dependency-groups]
-dev = ["pytest", "pypdf", "ipykernel"]
+dev = ["pytest", "pypdf", "ipykernel", "nbconvert"]
 baselines = ["ultralytics", "yolov9pip"]
 
 [tool.uv]
