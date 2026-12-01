@@ -20,7 +20,7 @@ MEMORY = re.compile(rf"Memory footprint delta from the start of the tool \(MB\):
 DELEGATED = re.compile(r"Replacing (\d+) out of (\d+) node\(s\) with delegate \((\w+)\)")
 DELEGATE_NAMES = {"cpu": "XNNPack", "gpu": "Gpu", "tpu": "Nnapi"}  # in the delegate's name, e.g. TfLiteGpuDelegateV2
 WINDOW = re.compile(r"^=== window (\d+) start (\d+)$", re.MULTILINE)
-STATE = re.compile(r"^(thermal|skin|battery|cpu\d_khz|gpu_khz): (.*)$", re.MULTILINE)
+STATE = re.compile(r"^(thermal|skin|battery|tpu|tpu_cooling|cpu\d_khz|gpu_khz): (.*)$", re.MULTILINE)
 
 
 def parse_timing(text, path):
@@ -60,9 +60,12 @@ def parse_state(block):
         if key == "thermal":
             status = re.search(r"Thermal Status: (\d+)", value)
             out["thermal_status"] = int(status[1]) if status else None
-        elif key in ("skin", "battery"):  # e.g. Temperature{mValue=33.5, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+        elif key in ("skin", "battery", "tpu"):  # e.g. Temperature{mValue=33.5, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
             celsius = re.search(rf"mValue={NUMBER}", value)
             out[f"{key}_c"] = float(celsius[1]) if celsius else None
+        elif key == "tpu_cooling":  # CoolingDevice{mValue=0, mType=5, mName=tpu_cooling}: 0 = uncapped
+            level = re.search(r"mValue=(\d+)", value)
+            out[key] = int(level[1]) if level else None
         else:
             out[key] = int(value) if value.strip().isdigit() else None
     return out

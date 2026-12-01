@@ -67,7 +67,7 @@ Each `.json` records the input layout and each output's layout, which `run_tflit
   The phone stays plugged in over USB.
   GPU and TPU runs cache the compiled model on the phone (NNAPI / GPU delegate serialization, keyed by the file's checksum), so only a file's first run compiles; this matters for the sustained runs, whose 30 s calls would otherwise recompile between windows.
   Rerunning `bench.sh` skips completed runs and repeats failed or unfinished ones, and a run that hits an NNAPI `*_TRANSIENT` error (e.g. a missed Edge TPU compile deadline on the large redwoods) is retried up to twice.
-- **Sustained runs:** each short-list setting (`<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>` per line) runs for 5 minutes as ten 30 s calls, with the thermal status, skin and battery temperatures, and CPU/GPU frequencies read between calls, then a 5-minute cooldown.
+- **Sustained runs:** each short-list setting (`<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>` per line) runs for 5 minutes as ten 30 s calls, with the thermal status, skin, battery, and TPU temperatures, the TPU cooling level, and CPU/GPU frequencies read between calls (from the live readings in `dumpsys thermalservice`, not its cached ones), then a 5-minute cooldown.
   Steady-state FPS is from the last 2 minutes.
 - **Host mAP:** each `.tflite` runs in the LiteRT interpreter on `test_serengeti` and `test_gzcd`, through MegaDetector's pipeline, against the same PyTorch model (FP32, or the INT8 fake-quant graph) at the same input; rows report both and `delta_mAP`, with 95% bootstrap intervals.
 
@@ -75,9 +75,8 @@ Each `.json` records the input layout and each output's layout, which `run_tflit
 
 - `results/tflite_eval.csv`: one row per (file, eval set) with the `.tflite`'s accuracy columns, the reference's as `ref_*`, and `delta_mAP`.
 - `results/pixel_latency.csv`: one row per (file, path, precision) with `mean_ms`, `median_ms`, `std_ms`, `min_ms`, `max_ms`, `fps`, `memory_mb` (`benchmark_model`'s memory footprint growth over the run; its monitored peak is left off because the polling thread can affect timings), `delegated_nodes` / `total_nodes` (the GPU and TPU can take part of the graph), `error` if the run failed, and from the model's `.json`: `macs` (16:9 input) and `postprocess_ms_host`.
-- `results/pixel_sustained.csv`: one row per 30 s window with its latency, and the thermal status, skin and battery temperatures (°C), and CPU/GPU frequencies at its start and end.
+- `results/pixel_sustained.csv`: one row per 30 s window with its latency, and the thermal status, skin, battery, and TPU temperatures (°C), the TPU cooling level (`tpu_cooling`, 0 = uncapped), and CPU/GPU frequencies at its start and end.
 - `plots.ipynb`: mAP against Pixel latency per path, with the 10 FPS line and the frontier; Pixel latency against GMACs per path; and latency over time for the sustained runs.
-
 ## Tests
 
 `pytest src/device_benchmark/tests` from the repository root (local only, like `src/pruning_quantization/tests`, whose tiny model and synthetic data they reuse): input shapes and preprocessing, export and deploy checks of a tiny redwood-architecture model (QAT and PTQ), host evaluation, and `bench.sh` with a fake adb.

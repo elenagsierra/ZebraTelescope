@@ -30,6 +30,9 @@ For quantized models, this fine-tuning will use quantization-aware training.
 ## device_benchmark/
 Code to export pruned and quantized models as .tflite files, and testing script to benchmark latency on Pixel 6 using Android SDK
 
+## pixel_models/
+The six compressed MegaDetector models picked for the Pixel 6's Tensor TPU (INT8 `.tflite`, with each one's `.json` for input and decoding, and the `.pt2` PyTorch graph it was converted from), and their latency and accuracy.
+
 ## device_deployment/
 Pixel 6 apps and telescope control logic to put the final models on
 

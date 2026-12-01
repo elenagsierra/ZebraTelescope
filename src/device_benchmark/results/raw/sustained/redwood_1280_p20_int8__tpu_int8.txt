@@ -1,0 +1,510 @@
+=== window 1 start 1796136543
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=30.598759, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.600002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=34.0, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 1197000
+cpu6_khz: 2188000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 201.585ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=142345 curr=137559 min=137559 max=142345 avg=138822 std=2036 p5=137559 median=137798 p95=142345
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137657 curr=137487 min=136515 max=138934 avg=137740 std=413 p5=137456 median=137623 p95=138798
+
+INFO: Inference timings in us: Init: 201585, First inference: 142345, Warmup (avg): 138822, Inference (avg): 137740
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.051 overall=194.695
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=30.54404, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.300001, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=50.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 930000
+cpu4_khz: 400000
+cpu6_khz: 1826000
+gpu_khz: 251000
+=== window 2 start 1796136576
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=30.54404, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.300001, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=50.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 1328000
+cpu6_khz: 500000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 210.044ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143232 curr=137685 min=137685 max=143232 avg=139076 std=2399 p5=137685 median=137694 p95=143232
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137680 curr=137712 min=137122 max=138995 avg=137751 std=398 p5=137481 median=137619 p95=138777
+
+INFO: Inference timings in us: Init: 210044, First inference: 143232, Warmup (avg): 139076, Inference (avg): 137751
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.02 overall=194.668
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=30.882002, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.2, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=52.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 1197000
+cpu6_khz: 500000
+gpu_khz: 251000
+=== window 3 start 1796136608
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=30.882002, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.2, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=52.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1328000
+cpu4_khz: 2130000
+cpu6_khz: 851000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 202.134ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=142707 curr=138948 min=137585 max=142707 avg=139246 std=2066 p5=137585 median=138948 p95=142707
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137748 curr=137629 min=136196 max=138979 avg=137751 std=433 p5=137481 median=137644 p95=138827
+
+INFO: Inference timings in us: Init: 202134, First inference: 142707, Warmup (avg): 139246, Inference (avg): 137751
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.121 overall=194.656
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=31.215752, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.1, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=53.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 400000
+cpu6_khz: 1826000
+gpu_khz: 251000
+=== window 4 start 1796136640
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=31.215752, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.1, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=53.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 553000
+cpu6_khz: 851000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 204.682ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143218 curr=137684 min=137647 max=143218 avg=139102 std=2377 p5=137647 median=137861 p95=143218
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137517 curr=137606 min=136295 max=139270 avg=137715 std=449 p5=137391 median=137629 p95=138741
+
+INFO: Inference timings in us: Init: 204682, First inference: 143218, Warmup (avg): 139102, Inference (avg): 137715
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=184.996 overall=194.457
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=31.72425, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.1, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=54.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 1328000
+cpu6_khz: 1826000
+gpu_khz: 251000
+=== window 5 start 1796136673
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=31.72425, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.1, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=54.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 2253000
+cpu6_khz: 851000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 200.076ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143120 curr=137698 min=137584 max=143120 avg=138998 std=2379 p5=137584 median=137698 p95=143120
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137598 curr=137609 min=136821 max=138980 avg=137756 std=397 p5=137489 median=137622 p95=138798
+
+INFO: Inference timings in us: Init: 200076, First inference: 143120, Warmup (avg): 138998, Inference (avg): 137756
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.004 overall=194.727
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.06375, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.300001, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 930000
+cpu4_khz: 696000
+cpu6_khz: 500000
+gpu_khz: 251000
+=== window 6 start 1796136705
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.06375, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.300001, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 930000
+cpu4_khz: 400000
+cpu6_khz: 500000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 210.366ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143286 curr=137743 min=137626 max=143286 avg=139072 std=2433 p5=137626 median=137743 p95=143286
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137656 curr=137743 min=137172 max=138969 avg=137791 std=404 p5=137524 median=137653 p95=138836
+
+INFO: Inference timings in us: Init: 210366, First inference: 143286, Warmup (avg): 139072, Inference (avg): 137791
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=184.984 overall=194.578
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.408253, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.400002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 1197000
+cpu6_khz: 851000
+gpu_khz: 251000
+=== window 7 start 1796136737
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.408253, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.400002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 400000
+cpu6_khz: 500000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 203.474ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=142813 curr=137658 min=137569 max=142813 avg=138938 std=2237 p5=137569 median=137714 p95=142813
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137627 curr=137619 min=137226 max=138997 avg=137760 std=407 p5=137492 median=137619 p95=138834
+
+INFO: Inference timings in us: Init: 203474, First inference: 142813, Warmup (avg): 138938, Inference (avg): 137760
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.09 overall=194.617
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.6255, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.600002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=56.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1328000
+cpu4_khz: 1328000
+cpu6_khz: 500000
+gpu_khz: 251000
+=== window 8 start 1796136770
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.6255, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.600002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=56.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 930000
+cpu4_khz: 1328000
+cpu6_khz: 851000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: NNAPI delegate created.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 208.383ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143062 curr=137642 min=137543 max=143062 avg=138986 std=2353 p5=137543 median=137697 p95=143062
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137622 curr=137650 min=136947 max=138874 avg=137742 std=387 p5=137466 median=137619 p95=138784
+
+INFO: Inference timings in us: Init: 208383, First inference: 143062, Warmup (avg): 138986, Inference (avg): 137742
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.074 overall=194.723
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.831253, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.7, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 930000
+cpu4_khz: 400000
+cpu6_khz: 500000
+gpu_khz: 251000
+=== window 9 start 1796136802
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=32.831253, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=28.7, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=55.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1197000
+cpu4_khz: 1197000
+cpu6_khz: 1826000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 203.059ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143645 curr=137642 min=137568 max=143645 avg=139106 std=2620 p5=137568 median=137642 p95=143645
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=218 first=137659 curr=137708 min=137137 max=138969 avg=137791 std=392 p5=137510 median=137660 p95=138820
+
+INFO: Inference timings in us: Init: 203059, First inference: 143645, Warmup (avg): 139106, Inference (avg): 137791
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=185.074 overall=194.609
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=33.131752, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=29.000002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=56.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 1197000
+cpu6_khz: 500000
+gpu_khz: 251000
+=== window 10 start 1796136835
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=33.131752, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=29.000002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=56.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=2, mType=5, mName=tpu_cooling}
+cpu0_khz: 1328000
+cpu4_khz: 1197000
+cpu6_khz: 1826000
+gpu_khz: 251000
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Min runs duration (seconds): [30]
+INFO: Max runs duration (seconds): [30]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_1280_p20_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Directory for delegate serialization: [/data/local/tmp/cache]
+INFO: Model-specific token/key for delegate serialization.: [redwood_1280_p20_int8_2068960645]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_1280_p20_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite delegate for NNAPI.
+INFO: NNAPI delegate created.
+INFO: Found serialized data for model redwood_1280_p20_int8_2068960645 (2228 B) at /data/local/tmp/cache/redwood_1280_p20_int8_2068960645_17176799854697225053.bin
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 91.2423
+INFO: Initialized session in 204.754ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 30 seconds.
+INFO: count=4 first=143288 curr=137810 min=137559 max=143288 avg=139110 std=2414 p5=137559 median=137810 p95=143288
+
+INFO: Running benchmark for at least 50 iterations and at least 30 seconds but terminate if exceeding 30 seconds.
+INFO: count=229 first=137614 curr=117054 min=116625 max=138871 avg=130767 std=9794 p5=116891 median=137553 p95=138736
+
+INFO: Inference timings in us: Init: 204754, First inference: 143288, Warmup (avg): 139110, Inference (avg): 130767
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=184.949 overall=194.535
+thermal: Thermal Status: 0
+skin: 	Temperature{mValue=33.421753, mType=3, mName=VIRTUAL-SKIN, mStatus=0}
+battery: 	Temperature{mValue=29.100002, mType=2, mName=battery, mStatus=0}
+tpu: 	Temperature{mValue=61.000004, mType=9, mName=TPU, mStatus=0}
+tpu_cooling: 	CoolingDevice{mValue=0, mType=5, mName=tpu_cooling}
+cpu0_khz: 1098000
+cpu4_khz: 696000
+cpu6_khz: 851000
+gpu_khz: 251000

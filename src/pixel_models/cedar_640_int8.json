@@ -1,0 +1,124 @@
+{
+ "arch": "cedar_640",
+ "image_size": 640,
+ "input_shape": [
+  1,
+  3,
+  384,
+  672
+ ],
+ "output_shapes": [
+  [
+   1,
+   48,
+   84,
+   67
+  ],
+  [
+   1,
+   24,
+   42,
+   67
+  ],
+  [
+   1,
+   12,
+   21,
+   67
+  ]
+ ],
+ "raw_shapes": [
+  [
+   1,
+   67,
+   48,
+   84
+  ],
+  [
+   1,
+   67,
+   24,
+   42
+  ],
+  [
+   1,
+   67,
+   12,
+   21
+  ]
+ ],
+ "layout": {
+  "input_nhwc": true,
+  "outputs": [
+   {
+    "nhwc": true,
+    "anchors": null
+   },
+   {
+    "nhwc": true,
+    "anchors": null
+   },
+   {
+    "nhwc": true,
+    "anchors": null
+   }
+  ]
+ },
+ "stride": 32,
+ "macs": 32454241715,
+ "decode": {
+  "stride": [
+   8.0,
+   16.0,
+   32.0
+  ],
+  "reg_max": 16,
+  "nc": 3
+ },
+ "postprocess_ms_host": 2.845393493771553,
+ "precision": "int8",
+ "source": "ptq: cedar_640_int8.pt2",
+ "requantize_to_depthwise": 37,
+ "checks": {
+  "bytes": 26456896,
+  "ops": {
+   "PAD": 2,
+   "CONV_2D": 160,
+   "LOGISTIC": 138,
+   "MUL": 138,
+   "SLICE": 26,
+   "DEPTHWISE_CONV_2D": 37,
+   "ADD": 32,
+   "CONCATENATION": 35,
+   "AVERAGE_POOL_2D": 5,
+   "MAX_POOL_2D": 8,
+   "RESIZE_NEAREST_NEIGHBOR": 2
+  },
+  "input_dtype": "int8",
+  "input_quantization": [
+   0.0038218481931835413,
+   -128.0
+  ],
+  "op_versions": {
+   "PAD": 2,
+   "CONV_2D": 3,
+   "LOGISTIC": 2,
+   "MUL": 2,
+   "SLICE": 2,
+   "QUANTIZE": 1,
+   "ADD": 2,
+   "CONCATENATION": 2,
+   "AVERAGE_POOL_2D": 2,
+   "MAX_POOL_2D": 2,
+   "RESIZE_NEAREST_NEIGHBOR": 3,
+   "DEPTHWISE_CONV_2D": 3
+  },
+  "gpu_compatible": true,
+  "int8_mean_steps": 4.094272613525391,
+  "int8_max_steps": 180.34030151367188,
+  "int8_frac_over_2_steps": 0.11266513238794688,
+  "problems": [
+   "INT8 outputs differ from fake-quant by 4.09 steps on average"
+  ]
+ }
+}

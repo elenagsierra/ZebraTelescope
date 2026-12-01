@@ -9,8 +9,8 @@
 # GPU and TPU runs cache the compiled model on the phone (keyed by the file's checksum), so only the first run of a file
 # compiles; the sustained runs' 30 s calls then don't recompile between windows. Inference timings are unaffected.
 # Short list: one "<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>" per line, e.g. "redwood_640_p60_int8 tpu int8".
-# Each sustained run is ten back-to-back 30 s calls, with the thermal status, skin and battery temperatures, and CPU/GPU
-# frequencies read between calls, then a 5-minute cooldown. Works with macOS's bash 3.2.
+# Each sustained run is ten back-to-back 30 s calls, with the thermal status, skin, battery, and TPU temperatures, the TPU
+# cooling level, and CPU/GPU frequencies read between calls, then a 5-minute cooldown. Works with macOS's bash 3.2.
 set -euo pipefail
 BENCH=${BENCH:?set BENCH to the prebuilt Android arm64 benchmark_model binary (see README)}
 DEV=/data/local/tmp
@@ -59,11 +59,15 @@ bench_retry() {  # bench, retried up to twice on NNAPI's *_TRANSIENT errors; pri
   echo "$out"
 }
 
-state() {  # thermal status, skin and battery temperatures (sensor types 3 and 2), CPU (A55, A76, X1) and GPU frequencies
+state() {  # thermal status, skin, battery, and TPU temperatures, TPU cooling level, CPU (A55, A76, X1) and GPU frequencies
   thermal=$(adb shell -n dumpsys thermalservice)
+  # live readings only: the dump's earlier "Cached temperatures" only change when the thermal status does
+  live=$(echo "$thermal" | sed -n '/Current temperatures from HAL/,$p')
   echo "thermal: $(echo "$thermal" | grep -m1 'Thermal Status' || echo NA)"
-  echo "skin: $(echo "$thermal" | grep -m1 'mType=3,' || echo NA)"
-  echo "battery: $(echo "$thermal" | grep -m1 'mType=2,' || echo NA)"
+  echo "skin: $(echo "$live" | grep -m1 'Temperature{.*mType=3,' || echo NA)"
+  echo "battery: $(echo "$live" | grep -m1 'Temperature{.*mType=2,' || echo NA)"
+  echo "tpu: $(echo "$live" | grep -m1 'Temperature{.*mType=9,' || echo NA)"                 # Tensor TPU temperature
+  echo "tpu_cooling: $(echo "$live" | grep -m1 'CoolingDevice{.*mName=tpu_cooling' || echo NA)"  # > 0: TPU clock capped
   for cpu in 0 4 6; do
     echo "cpu${cpu}_khz: $(adb shell -n cat /sys/devices/system/cpu/cpu$cpu/cpufreq/scaling_cur_freq 2>/dev/null || echo NA)"
   done

@@ -1,3 +1,8 @@
 data/unlabelled_Ohio_videos/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 experiments/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
 MegaDetector/*.pt filter=lfs diff=lfs merge=lfs -text
+src/pixel_models/cedar_640_int8.pt2 filter=lfs diff=lfs merge=lfs -text
+src/pixel_models/redwood_640_p60_int8.pt2 filter=lfs diff=lfs merge=lfs -text
+src/pixel_models/redwood_960_p40_int8.pt2 filter=lfs diff=lfs merge=lfs -text
+src/pixel_models/redwood_960_p20_int8.pt2 filter=lfs diff=lfs merge=lfs -text
+src/pixel_models/redwood_1280_p40_int8.pt2 filter=lfs diff=lfs merge=lfs -text

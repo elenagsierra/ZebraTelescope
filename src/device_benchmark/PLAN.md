@@ -72,7 +72,13 @@ The phone app and telescope control (the teammates' `src/device_deployment/`) ar
 - **Sustained runs:** after the default sweep, the user picks a short list of (model, path, precision) settings.
   Short list (decided 2026-12-01, `short_list.txt`): the 7 fastest points of the mAP–latency frontier (mean of both test sets), all INT8 on the Tensor TPU: spruce 640, redwood 640 p60, cedar 640, redwood 960 p40, redwood 960 p20, redwood 1280 p40, and redwood 1280 p20 (5.5–117 ms).
   Each runs for 5 minutes as ten back-to-back 30 s calls; each call reloads the model, leaving a gap of up to a few seconds.
-  Recorded per 30 s window: mean latency, plus the Android thermal status, skin and battery temperatures, and CPU/GPU frequencies at the window's start and end.
+  Recorded per 30 s window: mean latency, plus the Android thermal status, skin, battery, and TPU temperatures, the TPU cooling level, and CPU/GPU frequencies at the window's start and end.
+  Temperatures come from the live "Current temperatures from HAL" section of `dumpsys thermalservice`; the first sustained runs (2026-12-01) read its earlier "Cached temperatures" section, which only updates when the thermal status changes, so their skin and battery columns are stale (battery 32.3 °C in all 70 windows).
+  **TPU speed states (found 2026-12-01):** TPU latency switches between two levels about 19% apart, set by the TPU clock cap (`tpu_cooling` 2 = capped, 0 = uncapped).
+  In the second sustained runs the cap came on when the skin reached about 39 °C (thermal status 1, during redwood 960 p20's 9th window: 54.3 → 64.7 ms) and stayed on for about 21 minutes, long after the thermal status was back at 0, so redwood 1280 p40 (98 ms; 82.5 ms uncapped in the sweep) and 1280 p20 (138 ms, 117 ms once released in its last window) ran capped throughout.
+  The default sweep's TPU runs mix both states: cedar, redwood 1280 p20, and the rerun 1280 p40 ran uncapped; spruce, redwood 640 p60, and 960 p40/p20 ran capped.
+  5 minutes is not a steady state: skin temperature was still rising at the end of every run.
+  **Reported TPU latency (decided 2026-12-01):** no reruns; the mAP–latency plots and frontier use the default sweep's latency only, since the difference from the sustained runs is small.
   Steady-state FPS is taken from the last 2 minutes.
   5-minute cooldown between runs.
 - **Phone setup:** plugged in over USB (and charging) for all runs, default sweep and sustained.
