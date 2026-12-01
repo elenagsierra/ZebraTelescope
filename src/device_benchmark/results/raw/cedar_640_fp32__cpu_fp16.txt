@@ -1,0 +1,26 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/cedar_640_fp32.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Use xnnpack: [1]
+INFO: xnnpack_force_fp16: [1]
+INFO: Loaded model /data/local/tmp/cedar_640_fp32.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: XNNPack FP16 inference enabled.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: XNNPACK delegate created.
+VERBOSE: Replacing 544 out of 546 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for subgraph 0.
+INFO: Explicitly applied XNNPACK delegate, and the model graph will be partially executed by the delegate w/ 3 delegate kernels.
+INFO: The input model file size (MB): 102.173
+INFO: Initialized session in 213.652ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=2 first=320643 curr=316274 min=316274 max=320643 avg=318458 std=2184 p5=316274 median=320643 p95=320643
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=50 first=322466 curr=349243 min=322466 max=349243 avg=330783 std=5066 p5=323965 median=330149 p95=339370
+
+INFO: Inference timings in us: Init: 213652, First inference: 320643, Warmup (avg): 318458, Inference (avg): 330783
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=201.887 overall=227.262

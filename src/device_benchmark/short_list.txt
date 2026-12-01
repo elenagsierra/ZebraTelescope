@@ -1,0 +1,7 @@
+spruce_640_int8 tpu int8
+redwood_640_p60_int8 tpu int8
+cedar_640_int8 tpu int8
+redwood_960_p40_int8 tpu int8
+redwood_960_p20_int8 tpu int8
+redwood_1280_p40_int8 tpu int8
+redwood_1280_p20_int8 tpu int8

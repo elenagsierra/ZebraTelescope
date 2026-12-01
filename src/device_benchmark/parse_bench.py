@@ -13,7 +13,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 LOG_NAME = re.compile(r"(?P<file>.+)__(?P<path>cpu|gpu|tpu)_(?P<precision>fp32|fp16|int8)\.txt$")
-NUMBER = r"(\d+(?:\.\d+)?)"
+NUMBER = r"(\d+(?:\.\d+)?(?:e[+-]?\d+)?)"  # slow runs print e.g. avg=7.6787e+06
 TIMING = re.compile(rf"count=(\d+)\b.*?min={NUMBER} max={NUMBER} avg={NUMBER} std={NUMBER}(?:.*?median={NUMBER})?")
 # the process's memory growth over the run; benchmark_model's monitored peak needs a polling thread that can affect timings
 MEMORY = re.compile(rf"Memory footprint delta from the start of the tool \(MB\): init={NUMBER} overall={NUMBER}")
@@ -89,6 +89,7 @@ def main(argv=None):
     p.add_argument("--out", default=str(HERE / "results"))
     args = p.parse_args(argv)
     raw = Path(args.raw)
+    Path(args.out).mkdir(parents=True, exist_ok=True)
     device = (raw / "device.txt").read_text().strip() if (raw / "device.txt").exists() else ""
     for folder, csv in (("", "pixel_latency.csv"), ("sustained", "pixel_sustained.csv")):
         rows = []

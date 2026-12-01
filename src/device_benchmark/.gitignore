@@ -6,5 +6,5 @@ results/*.lock
 __pycache__/
 .ipynb_checkpoints/
 tests/
+PLAN.md
 .claude/
-results/*.backup.csv

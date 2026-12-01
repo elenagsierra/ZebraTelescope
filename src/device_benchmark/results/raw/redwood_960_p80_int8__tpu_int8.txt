@@ -1,0 +1,27 @@
+INFO: STARTING!
+INFO: Log parameter values verbosely: [0]
+INFO: Num threads: [4]
+INFO: Graph: [/data/local/tmp/redwood_960_p80_int8.tflite]
+INFO: Signature to run: []
+INFO: #threads used for CPU inference: [4]
+INFO: Use NNAPI: [1]
+INFO: NNAPI accelerator name: [google-edgetpu]
+INFO: NNAPI accelerators available: [google-edgetpu,nnapi-reference]
+INFO: Loaded model /data/local/tmp/redwood_960_p80_int8.tflite
+INFO: Initialized TensorFlow Lite runtime.
+INFO: INFO: NNAPI delegate created.
+Created TensorFlow Lite delegate for NNAPI.
+WARNING: NNAPI SL driver did not implement SL_ANeuralNetworksDiagnostic_registerCallbacks!
+VERBOSE: Replacing 556 out of 556 node(s) with delegate (TfLiteNnapiDelegate) node, yielding 1 partitions for subgraph 0.
+INFO: Explicitly applied NNAPI delegate, and the model graph will be completely executed by the delegate.
+INFO: The input model file size (MB): 5.31521
+INFO: Initialized session in 9834.51ms.
+INFO: Running benchmark for at least 1 iterations and at least 0.5 seconds but terminate if exceeding 150 seconds.
+INFO: count=43 first=17184 curr=11500 min=11138 max=17184 avg=11537.9 std=915 p5=11152 median=11427 p95=11957
+
+INFO: Running benchmark for at least 50 iterations and at least 1 seconds but terminate if exceeding 150 seconds.
+INFO: count=86 first=11549 curr=11545 min=11121 max=13012 avg=11463.2 std=361 p5=11173 median=11436 p95=12459
+
+INFO: Inference timings in us: Init: 9834507, First inference: 17184, Warmup (avg): 11537.9, Inference (avg): 11463.2
+INFO: Note: as the benchmark tool itself affects memory footprint, the following is only APPROXIMATE to the actual memory footprint of the model at runtime. Take the information at your discretion.
+INFO: Memory footprint delta from the start of the tool (MB): init=19.168 overall=24.7617

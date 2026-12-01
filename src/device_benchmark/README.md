@@ -35,6 +35,17 @@ That doesn't affect which models load (every `.tflite` needs TFLite ≥ 2.9), bu
 
 Inputs are 16:9, for the DWARF 3 wide-angle camera's 1080p frames, padded as MegaDetector's default mode does: redwood 1344×768, 1024×576, 704×448; sorrel 992×576; spruce, cedar, and larch 672×384.
 Box decoding and NMS stay outside the `.tflite`, as in `src/pruning_quantization`.
+The graph is shaped for the Edge TPU and GPU, with the same outputs:
+- **NHWC input** and **4-D NHWC head outputs**: YOLOv5's reshape to (anchors, ny, nx, 5 + classes) moves to the host (`export.restore`, before decoding), so no TRANSPOSE / RESHAPE ops are left at the input or head.
+- **Requantizations** (int8 → int8 QUANTIZE ops the converter adds so concat inputs share a scale) become 1×1 depthwise convs of weight 1, which do the same requantization but run on the Edge TPU instead of splitting its graph.
+- **Grouped convs** (YOLOv9's detection head in cedar) become dense convs with block-diagonal weights, since one grouped conv makes every CONV_2D a version the phone's NNAPI delegate rejects.
+- **Split TPU graph** (INT8 redwood 1280 and 1280 p40 only, `TPU_SPLIT`): as one partition they miss the Edge TPU driver's 60 s compile deadline, so identity int8 → int8 QUANTIZE ops split them into TPU partitions compiled separately.
+  Redwood 1280 has two (cut at half its conv MACs).
+  Redwood 1280 p40 has five (cut at 0.07, 0.15, 1/3, and 2/3), the fewest of the splits tested on the phone that compile: its compile time grows much faster than partition size, so its stem and 192×336 stage together miss the deadline, but compile in about 2 s each once cut apart.
+  Outputs are bit-identical; each frame pays one CPU copy per split.
+  The `.json` records the cut tensors as `tpu_split`.
+
+Each `.json` records the input layout and each output's layout, which `run_tflite` uses to feed the input and restore the outputs.
 
 ## Steps
 
@@ -47,13 +58,15 @@ Box decoding and NMS stay outside the `.tflite`, as in `src/pruning_quantization
 | Sustained runs | laptop + phone | `BENCH=<benchmark_model> ./bench.sh sustained short_list.txt` | `results/raw/sustained/*.txt` |
 | Analysis | anywhere | `python parse_bench.py`, then `plots.ipynb` | `results/pixel_sustained.csv`, `results/figures/` |
 
-- **Deploy checks** (`export.py`, also `python export.py --check <file>`): builtin ops only, static batch-1 shapes, no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under 2 GB, the output shapes box decoding expects, an int8 graph end to end with no saturated int32 bias, equal concat scales, and conv bias scales that match their inputs (INT8), and outputs that match the PyTorch model on two calibration images.
+- **Deploy checks** (`export.py`, also `python export.py --check <file>`): builtin ops only, CONV_2D below version 6, static batch-1 shapes, stored tensor shapes that match LiteRT's (NNAPI compiles the stored ones), no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under 2 GB, the output shapes box decoding expects, an int8 graph end to end with no saturated int32 bias, equal concat scales, and conv bias scales that match their inputs (INT8), and outputs that match the PyTorch model on two calibration images.
   Results go in each `.json`; the script exits with 1 if any file fails.
 - **Default sweep:** each FP32 file on CPU FP32, CPU FP16 (XNNPACK force-FP16), and GPU FP16; each INT8 file on CPU INT8 and the Tensor TPU (NNAPI, `google-edgetpu`).
   Phone latency is model inference only.
   Decode + NMS is estimated on the host CPU at export (MegaDetector's post-processing on one image's outputs, detection threshold 0.3, median of 20 runs) as `postprocess_ms_host`; preprocessing isn't timed.
   CPU runs use 4 threads; warm-up and run counts are `benchmark_model`'s defaults.
-  The phone stays plugged in over USB; an interrupted sweep resumes where it stopped.
+  The phone stays plugged in over USB.
+  GPU and TPU runs cache the compiled model on the phone (NNAPI / GPU delegate serialization, keyed by the file's checksum), so only a file's first run compiles; this matters for the sustained runs, whose 30 s calls would otherwise recompile between windows.
+  Rerunning `bench.sh` skips completed runs and repeats failed or unfinished ones, and a run that hits an NNAPI `*_TRANSIENT` error (e.g. a missed Edge TPU compile deadline on the large redwoods) is retried up to twice.
 - **Sustained runs:** each short-list setting (`<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>` per line) runs for 5 minutes as ten 30 s calls, with the thermal status, skin and battery temperatures, and CPU/GPU frequencies read between calls, then a 5-minute cooldown.
   Steady-state FPS is from the last 2 minutes.
 - **Host mAP:** each `.tflite` runs in the LiteRT interpreter on `test_serengeti` and `test_gzcd`, through MegaDetector's pipeline, against the same PyTorch model (FP32, or the INT8 fake-quant graph) at the same input; rows report both and `delta_mAP`, with 95% bootstrap intervals.

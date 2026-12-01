@@ -45,7 +45,8 @@ class TFLiteModel(nn.Module):
         self.stride = torch.tensor(info["decode"]["stride"])
 
     def forward(self, x, augment=False):
-        outs = [export.run_tflite(self.interp, xi[None].float().cpu().numpy(), self.info["output_shapes"]) for xi in x]
+        shapes, layout = self.info["output_shapes"], self.info.get("layout")
+        outs = [export.run_tflite(self.interp, xi[None].float().cpu().numpy(), shapes, layout) for xi in x]
         raw = [torch.from_numpy(np.concatenate(ys)).to(x.device) for ys in zip(*outs)]
         return quantize.decode(raw, self.info["decode"], x.shape), None
 

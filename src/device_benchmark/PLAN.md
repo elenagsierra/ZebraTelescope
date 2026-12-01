@@ -70,6 +70,7 @@ The phone app and telescope control (the teammates' `src/device_deployment/`) ar
 - **FP16:** no separate file; the FP32 `.tflite` runs in FP16 at runtime (XNNPACK force-FP16 on CPU, the GPU delegate's default precision).
   Plots show FP16 points with the FP32 file's host mAP (E4a: FP16 matched FP32).
 - **Sustained runs:** after the default sweep, the user picks a short list of (model, path, precision) settings.
+  Short list (decided 2026-12-01, `short_list.txt`): the 7 fastest points of the mAP–latency frontier (mean of both test sets), all INT8 on the Tensor TPU: spruce 640, redwood 640 p60, cedar 640, redwood 960 p40, redwood 960 p20, redwood 1280 p40, and redwood 1280 p20 (5.5–117 ms).
   Each runs for 5 minutes as ten back-to-back 30 s calls; each call reloads the model, leaving a gap of up to a few seconds.
   Recorded per 30 s window: mean latency, plus the Android thermal status, skin and battery temperatures, and CPU/GPU frequencies at the window's start and end.
   Steady-state FPS is taken from the last 2 minutes.
@@ -78,7 +79,21 @@ The phone app and telescope control (the teammates' `src/device_deployment/`) ar
 
 ### Correctness
 
-- **Deploy checks** at export, with the host build of the phone's runtime: builtin ops only, static batch-1 shapes, no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under the 2 GB flatbuffer limit, the output shapes box decoding expects; for INT8, an int8 graph end to end with no saturated int32 bias, equal concat scales, and each conv's bias scale = input scale × weight scale.
+- **Phone graph (decided 2026-12-01, after op profiling on the phone):** NHWC input and 4-D NHWC head outputs (YOLOv5's head reshape done on the host by `restore`); int8 → int8 QUANTIZE ops rewritten as 1×1 depthwise convs of weight 1 (NNAPI has no int8 requantize, so each split the Edge TPU graph; redwood 640 spent ~33 of 82 ms on the CPU for these and the input/head transposes); grouped convs made dense (cedar's head made every CONV_2D version 6, which the NNAPI delegate rejects, so all its convs ran on the CPU).
+  With these changes larch and sorrel compile and run on the Edge TPU (the old graphs crashed its driver).
+- **Split TPU graph (decided 2026-12-01):** INT8 redwood 1280 and 1280 p40 miss the Edge TPU driver's 60 s compile deadline as one partition (logcat: `DEADLINE_EXCEEDED: Compilation timed out`), even on a cool phone with the screen on, so `split_for_tpu` inserts identity int8 → int8 QUANTIZE ops at given fractions of the conv MACs (`TPU_SPLIT`); NNAPI can't run them, so the TPU graph becomes partitions compiled separately.
+  Outputs are bit-identical; each frame pays one CPU copy of each cut feature map, so their TPU latency is marked `tpu_split` in the `.json`.
+  Redwood 1280 is cut at half its conv MACs: 2 partitions, 153 ms per frame.
+  Redwood 1280 p40 is cut at 0.07, 0.15, 1/3, and 2/3: 5 partitions, 82.5 ms per frame, all compiled in 13 s.
+  Its compile time grows much faster than partition size: its stem and 192×336 stage together miss the deadline (a 4-way split at 0.15, 1/3, 2/3 failed), but compile in about 2 s each once cut at 0.07.
+  6- and 9-way splits also compiled but ran slower (86.5 and 88–95 ms), so the 5-way split, the fewest tested that compile, is used.
+  Redwood 1280 p20 still compiles unsplit, but in 47 s; if it misses the deadline, it gets the same early cuts.
+- **Split tensor shapes (fixed 2026-12-01):** `split_for_tpu` first stored each cut tensor's shape as int64, which the flatbuffer reads as int32 pairs (`[1, 0, 24, 0]` for `[1, 24, 42, 384]`).
+  The host interpreter recomputes shapes, so outputs stayed bit-identical and every check passed, but the NNAPI delegate gives the stored shapes to the Edge TPU compiler.
+  Fixed with explicit dtypes, and a deploy check now compares stored shapes with LiteRT's; redwood 1280's latency was unchanged by the fix (153 ms).
+- **Compile cache (decided 2026-12-01):** `bench.sh` passes NNAPI / GPU delegate serialization flags for GPU and TPU runs, keyed by the model file's checksum, so the sustained runs' ten 30 s calls compile once instead of between every window (compiling took 10–35 s per call on the CPU, a gap with the TPU idle).
+  Inference timings are unaffected.
+- **Deploy checks** at export, with the host build of the phone's runtime: builtin ops only, CONV_2D below version 6, static batch-1 shapes, stored tensor shapes that match LiteRT's (NNAPI compiles the stored ones), no 64-bit tensors, GPU-delegate compatible (LiteRT's analyzer), under the 2 GB flatbuffer limit, the output shapes box decoding expects; for INT8, an int8 graph end to end with no saturated int32 bias, equal concat scales, and each conv's bias scale = input scale × weight scale.
   YOLO11's attention (BATCH_MATMUL, SOFTMAX in larch and sorrel) stays float, as in E6, and is reported by the int8-graph check; accepted (2026-11-30), so larch and sorrel INT8 are mixed precision, and their TPU runs show any CPU fallback as delegated < total nodes.
 - **Numeric check** at export, on 2 calibration images: FP32 within 1e-3 of PyTorch (relative); INT8 within 4 output quantization steps of the fake-quant graph on average.
   Single INT8 values can differ by tens of steps: TFLite's fixed-point requantization rounds a step differently, and coarse scales before sigmoid amplify it layer by layer (spruce: 1.8 steps on average, with mAP within 0.002 of fake-quant).
@@ -110,7 +125,8 @@ src/device_benchmark/
   results/   # tflite_eval.csv, pixel_latency.csv, pixel_sustained.csv, raw/, figures/
 ```
 
-- **`export.py`:** source model → `models/<name>.tflite` + `models/<name>.json` (input and output shapes, stride, decoding constants, MACs, deploy-check results); exits with 1 if a check fails; `--check <file>` checks an existing file.
+- **`export.py`:** source model → `models/<name>.tflite` + `models/<name>.json` (input and output shapes and layouts, stride, decoding constants, MACs, deploy-check results); exits with 1 if a check fails; `--check <file>` checks an existing file.
+  `deploy_module` makes the phone graph's layout, `requantize_to_depthwise` rewrites the requantizations after conversion, and `ungroup_convs` makes grouped convs dense.
   - FP32: `litert_torch.convert(quantize.RawModel(model), (example,))`, with `example` at the fixed shape.
   - INT8 from QAT: `load_qat` (`checkpoints.load_exported`, plus loading GPU-saved `.pt2` files on a CPU-only machine) → `quantize.to_tflite`.
   - INT8 PTQ (cedar, larch, sorrel): `quantize.ptq` on the 128 calibration images → `quantize.to_tflite`; the converted graph is saved as `models/<name>_int8.pt2` as the mAP reference.
@@ -118,7 +134,7 @@ src/device_benchmark/
 - **`eval_tflite.py`:** host mAP → `results/tflite_eval.csv`; `--limit N` for a quick printed check.
   - `TFLiteModel` (`nn.Module`): the LiteRT interpreter one image at a time, then `quantize.decode`; it replaces the model in a copy of MegaDetector's detector, so YOLOv9 / YOLO11 heads keep MegaDetector's handling.
   - Scored with `evaluate.evaluate` against the same-shape PyTorch reference; one row per (file, eval set) with `ref_*` metrics and `delta_mAP`.
-- **`bench.sh`** (laptop, bash 3.2 + adb): the default sweep (resumable) and `bench.sh sustained <list>`.
+- **`bench.sh`** (laptop, bash 3.2 + adb): the default sweep (rerunning skips completed runs and repeats failed ones; NNAPI `*_TRANSIENT` errors are retried up to twice) and `bench.sh sustained <list>`.
   Flags to confirm with `--help` in step 0: `--num_threads=4`, `--use_xnnpack=true`, `--xnnpack_force_fp16=true`, `--use_gpu=true`, `--use_nnapi=true --nnapi_accelerator_name=google-edgetpu`, `--min_secs=30 --max_secs=30`.
 - **`parse_bench.py`:** logs → `results/pixel_latency.csv` (mean/median/std/min/max ms, FPS, memory MB as `benchmark_model`'s overall memory footprint growth, since its monitored peak needs a polling thread that can affect timings, delegated vs total nodes, error, and from each `.json` MACs and `postprocess_ms_host`) and `results/pixel_sustained.csv` (per window: latency, thermal status, temperatures, frequencies).
   The log line formats are to be confirmed on the phone in step 0.

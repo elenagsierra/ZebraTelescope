@@ -4,7 +4,10 @@
 #   BENCH=~/Downloads/android_aarch64_benchmark_model ./bench.sh             # every models/*.tflite → results/raw/
 #   BENCH=~/Downloads/android_aarch64_benchmark_model ./bench.sh sustained short_list.txt   # → results/raw/sustained/
 # Default sweep: <arch>_fp32.tflite on CPU FP32, CPU FP16, and GPU FP16; <arch>_int8.tflite on CPU INT8 and TPU INT8.
-# Existing logs are skipped, so an interrupted sweep resumes where it stopped.
+# Completed logs are skipped, so an interrupted sweep resumes where it stopped; failed or unfinished runs are run again.
+# Runs that hit an NNAPI *_TRANSIENT error (e.g. a missed Edge TPU compile deadline) are retried up to twice.
+# GPU and TPU runs cache the compiled model on the phone (keyed by the file's checksum), so only the first run of a file
+# compiles; the sustained runs' 30 s calls then don't recompile between windows. Inference timings are unaffected.
 # Short list: one "<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>" per line, e.g. "redwood_640_p60_int8 tpu int8".
 # Each sustained run is ten back-to-back 30 s calls, with the thermal status, skin and battery temperatures, and CPU/GPU
 # frequencies read between calls, then a 5-minute cooldown. Works with macOS's bash 3.2.
@@ -39,7 +42,21 @@ validate_model() {
 }
 
 bench() {  # bench <file stem> <path> <precision> [more flags]; adb -n keeps it from reading the short list on stdin
-  adb shell -n "$DEV/benchmark_model --graph=$DEV/$1.tflite $(flags "$2" "$3") ${4:-}"
+  local cache=""
+  if [[ $2 == tpu || $2 == gpu ]]; then  # compile once: NNAPI / GPU delegate cache, keyed by the model file's checksum
+    cache="--delegate_serialize_dir=$DEV/cache --delegate_serialize_token=$1_$(cksum <"models/$1.tflite" | cut -d' ' -f1)"
+  fi
+  adb shell -n "$DEV/benchmark_model --graph=$DEV/$1.tflite $(flags "$2" "$3") $cache ${4:-}"
+}
+
+bench_retry() {  # bench, retried up to twice on NNAPI's *_TRANSIENT errors; prints the last attempt's output
+  local out attempt
+  for attempt in 1 2 3; do
+    out=$(bench "$@" 2>&1) || true
+    echo "$out" | grep -q TRANSIENT || break
+    echo "transient NNAPI error, retry $attempt" >&2
+  done
+  echo "$out"
 }
 
 state() {  # thermal status, skin and battery temperatures (sensor types 3 and 2), CPU (A55, A76, X1) and GPU frequencies
@@ -61,6 +78,7 @@ fi
 mkdir -p results/raw/sustained
 adb push "$BENCH" $DEV/benchmark_model >/dev/null
 adb shell -n chmod +x $DEV/benchmark_model
+adb shell -n mkdir -p $DEV/cache
 adb shell -n getprop ro.build.fingerprint >results/raw/device.txt
 
 if [[ ${1:-} == sustained ]]; then
@@ -76,7 +94,7 @@ if [[ ${1:-} == sustained ]]; then
       {
         echo "=== window $window start $(date +%s)"
         state
-        bench "$stem" "$path" "$precision" "--min_secs=30 --max_secs=30" || echo "benchmark_model failed"
+        bench_retry "$stem" "$path" "$precision" "--min_secs=30 --max_secs=30"
         state
       } >>"$log" 2>&1
     done
@@ -98,12 +116,13 @@ for model in models/*.tflite; do
   for setting in $settings; do
     path=${setting%:*} precision=${setting#*:}
     log=results/raw/${stem}__${path}_${precision}.txt
-    [[ -s $log ]] && continue
+    grep -qs 'Inference timings in us' "$log" && continue  # completed
     if [[ $pushed == 0 ]]; then
       adb push "$model" $DEV/ >/dev/null
       pushed=1
     fi
     echo "=== $(date) $stem $path $precision"
-    bench "$stem" "$path" "$precision" >"$log" 2>&1 || echo "benchmark_model failed (see $log)"
+    bench_retry "$stem" "$path" "$precision" >"$log"
+    grep -qs 'Inference timings in us' "$log" || echo "benchmark_model failed (see $log)"
   done
 done
