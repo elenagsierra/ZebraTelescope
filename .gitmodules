@@ -1,0 +1,3 @@
+[submodule "MegaDetector/MD_original_library"]
+	path = MegaDetector/MD_original_library
+	url = https://github.com/agentmorris/MegaDetector.git

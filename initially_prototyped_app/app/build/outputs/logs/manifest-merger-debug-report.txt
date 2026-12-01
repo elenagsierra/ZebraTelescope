@@ -1,0 +1,411 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12
+MERGED from [androidx.camera:camera-lifecycle:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bfbd7b2b5400643a7f661e522f4c441f/transformed/camera-lifecycle-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:17:1-36:12
+MERGED from [androidx.activity:activity:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/d34e7c3d10fb1e8c8553c4dbfc59d6a9/transformed/activity-1.9.3/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.material3:material3-android:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/78f301c537df599d347c121709088798/transformed/material3-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/f46af0f14f872f820236e063ea9ac695/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/381084973ed7ca8cf7497ae9e5f9156f/transformed/savedstate-1.2.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/a0a81ccf8d22f73fcb922f6655c7e088/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/720019a69fea9b1140c2b120c1cd3bb9/transformed/core-ktx-1.15.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6f3a5c7cce683a70d59b34b8ef88c086/transformed/animation-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/2c014437876c4aea2e18e7c4c995d1dd/transformed/material-ripple-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a40c74143dd03ce21291f8c8f868e663/transformed/animation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4187f2a7f3a6bed320fad8ce049f4306/transformed/foundation-layout-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/51e74185202205f488c128d1d65671f9/transformed/foundation-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6b45915008cc1c7483932a2b0e0236ca/transformed/ui-unit-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/9ca1612f917b3cc86ed15aab3e676b06/transformed/ui-geometry-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/b59eb50a7db757c55b0beb369c9597e1/transformed/ui-util-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4a0fbda3745956d5e4e18dc97d096fc2/transformed/ui-text-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6e73ff5bb88330b1dcaf7657a2e69d2c/transformed/ui-graphics-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8c85b0f8fa6297bb87ad12540d9a081d/transformed/autofill-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] /Users/antoine/.gradle/caches/8.11.1/transforms/b56c8ed7e8a1231c58337cf4a9c393f6/transformed/graphics-path-1.0.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/565c409ad8eb96dd14827106ed34a5a7/transformed/lifecycle-runtime-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/ef7d8036ca04f7d5c4175061ba6010b0/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/368376b67df1100e6d926b646c7ed06d/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/c6a391833adf6e19b196481d33120544/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/e2e2d0fe8aa7db788a3a896c4f840314/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/365456ee137534b6d40790527a97a5ee/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/683ced6a389bbf024c43268872d955f1/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/7f0cae5cf76ddd8b81f3901795f96f54/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/9c4e43e324fff629ef6e28a534906dc2/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/99f9255976233642d76aa2808ac268a1/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/426daf269a738d7a364f4d48a8092247/transformed/material-icons-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/92d5bbcf747ad0c7438ff27ed68561ea/transformed/ui-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/c12616a36968ab02aac2fc343c9f63c3/transformed/activity-ktx-1.9.3/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-compose:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/2a49700de3bf71d9f9dbec395b1b02c3/transformed/activity-compose-1.9.3/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bc10ad130de58dfe63f24fbbd385b10a/transformed/datastore-core-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/51eaa248f73c8a1294d23c9fb9b90812/transformed/datastore-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/d31e219d9ff0b7e60f504381015d597c/transformed/datastore-preferences-release/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/5903c097d8d2db9ea90a55b66731676f/transformed/runtime-saveable-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a5b523841b919b9711a56d4b31710e8a/transformed/runtime-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/973495dda6a36c72f1a396c627920195/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/cb740a3b9c4a96142bf1bfa3b93ce74b/transformed/tracing-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/0ea455f16b2a0f6ed3625c865010462a/transformed/tracing-ktx-1.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/antoine/.gradle/caches/8.11.1/transforms/507de44ca2f3cb42011d3c4337878678/transformed/exifinterface-1.3.2/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/376155064ffa24580fa11cd7dc03cb9f/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/3e26816ab1a2752f84b1bf691f811630/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f39a900dd193d21e385bfd7c4d2cf51d/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.ai.edge.litert:litert:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f7222da416de8838724fec3345f0736a/transformed/litert-1.4.0/AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.ai.edge.litert:litert-gpu:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60434196a4868e2987e1824f0a2294e5/transformed/litert-gpu-1.4.0/AndroidManifest.xml:2:1-11:12
+MERGED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:2:1-21:12
+MERGED from [com.google.ai.edge.litert:litert-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8191bac2ba2f761aa3c148a5b6e02361/transformed/litert-api-1.4.0/AndroidManifest.xml:2:1-11:12
+	package
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+	android:versionName
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+	android:versionCode
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+	xmlns:android
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:11-69
+uses-permission#android.permission.INTERNET
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:4:5-67
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:4:22-64
+uses-permission#android.permission.ACCESS_NETWORK_STATE
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:5:5-79
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:5:22-76
+uses-permission#android.permission.ACCESS_WIFI_STATE
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:6:5-76
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:6:22-73
+uses-permission#android.permission.CHANGE_NETWORK_STATE
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:7:5-79
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:7:22-76
+uses-permission#android.permission.CAMERA
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:8:5-65
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:8:22-62
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:9:5-68
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:9:22-65
+uses-feature#android.hardware.camera
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:11:5-85
+	android:required
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:11:58-82
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:11:19-57
+uses-feature#android.hardware.wifi
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:12:5-83
+	android:required
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:12:56-80
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:12:19-55
+application
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:14:5-32:19
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:14:5-32:19
+MERGED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:23:5-34:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/3e26816ab1a2752f84b1bf691f811630/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/3e26816ab1a2752f84b1bf691f811630/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
+MERGED from [com.google.ai.edge.litert:litert:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f7222da416de8838724fec3345f0736a/transformed/litert-1.4.0/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f7222da416de8838724fec3345f0736a/transformed/litert-1.4.0/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-gpu:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60434196a4868e2987e1824f0a2294e5/transformed/litert-gpu-1.4.0/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-gpu:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60434196a4868e2987e1824f0a2294e5/transformed/litert-gpu-1.4.0/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:5:5-19:19
+MERGED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:5:5-19:19
+MERGED from [com.google.ai.edge.litert:litert-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8191bac2ba2f761aa3c148a5b6e02361/transformed/litert-api-1.4.0/AndroidManifest.xml:9:5-20
+MERGED from [com.google.ai.edge.litert:litert-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8191bac2ba2f761aa3c148a5b6e02361/transformed/litert-api-1.4.0/AndroidManifest.xml:9:5-20
+	android:extractNativeLibs
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+	android:label
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:17:9-39
+	android:icon
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:16:9-43
+	android:allowBackup
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:15:9-36
+	android:theme
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:19:9-52
+	android:usesCleartextTraffic
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:18:9-44
+activity#org.zebratelescope.MainActivity
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:20:9-31:20
+	android:screenOrientation
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:23:13-50
+	android:launchMode
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:25:13-44
+	android:exported
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:22:13-36
+	android:configChanges
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:24:13-81
+	android:theme
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:26:13-56
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:21:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:27:13-30:29
+action#android.intent.action.MAIN
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:28:17-69
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:28:25-66
+category#android.intent.category.LAUNCHER
+ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:29:17-77
+	android:name
+		ADDED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:29:27-74
+uses-sdk
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+MERGED from [androidx.camera:camera-lifecycle:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bfbd7b2b5400643a7f661e522f4c441f/transformed/camera-lifecycle-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-lifecycle:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bfbd7b2b5400643a7f661e522f4c441f/transformed/camera-lifecycle-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.activity:activity:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/d34e7c3d10fb1e8c8553c4dbfc59d6a9/transformed/activity-1.9.3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/d34e7c3d10fb1e8c8553c4dbfc59d6a9/transformed/activity-1.9.3/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/78f301c537df599d347c121709088798/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/78f301c537df599d347c121709088798/transformed/material3-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/f46af0f14f872f820236e063ea9ac695/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/f46af0f14f872f820236e063ea9ac695/transformed/savedstate-ktx-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/381084973ed7ca8cf7497ae9e5f9156f/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] /Users/antoine/.gradle/caches/8.11.1/transforms/381084973ed7ca8cf7497ae9e5f9156f/transformed/savedstate-1.2.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/a0a81ccf8d22f73fcb922f6655c7e088/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/a0a81ccf8d22f73fcb922f6655c7e088/transformed/customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/720019a69fea9b1140c2b120c1cd3bb9/transformed/core-ktx-1.15.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/720019a69fea9b1140c2b120c1cd3bb9/transformed/core-ktx-1.15.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6f3a5c7cce683a70d59b34b8ef88c086/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6f3a5c7cce683a70d59b34b8ef88c086/transformed/animation-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/2c014437876c4aea2e18e7c4c995d1dd/transformed/material-ripple-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/2c014437876c4aea2e18e7c4c995d1dd/transformed/material-ripple-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a40c74143dd03ce21291f8c8f868e663/transformed/animation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a40c74143dd03ce21291f8c8f868e663/transformed/animation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4187f2a7f3a6bed320fad8ce049f4306/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4187f2a7f3a6bed320fad8ce049f4306/transformed/foundation-layout-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/51e74185202205f488c128d1d65671f9/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/51e74185202205f488c128d1d65671f9/transformed/foundation-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6b45915008cc1c7483932a2b0e0236ca/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6b45915008cc1c7483932a2b0e0236ca/transformed/ui-unit-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/9ca1612f917b3cc86ed15aab3e676b06/transformed/ui-geometry-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/9ca1612f917b3cc86ed15aab3e676b06/transformed/ui-geometry-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/b59eb50a7db757c55b0beb369c9597e1/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/b59eb50a7db757c55b0beb369c9597e1/transformed/ui-util-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4a0fbda3745956d5e4e18dc97d096fc2/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/4a0fbda3745956d5e4e18dc97d096fc2/transformed/ui-text-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6e73ff5bb88330b1dcaf7657a2e69d2c/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/6e73ff5bb88330b1dcaf7657a2e69d2c/transformed/ui-graphics-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:21:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8c85b0f8fa6297bb87ad12540d9a081d/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8c85b0f8fa6297bb87ad12540d9a081d/transformed/autofill-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.graphics:graphics-path:1.0.1] /Users/antoine/.gradle/caches/8.11.1/transforms/b56c8ed7e8a1231c58337cf4a9c393f6/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] /Users/antoine/.gradle/caches/8.11.1/transforms/b56c8ed7e8a1231c58337cf4a9c393f6/transformed/graphics-path-1.0.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/565c409ad8eb96dd14827106ed34a5a7/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/565c409ad8eb96dd14827106ed34a5a7/transformed/lifecycle-runtime-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/ef7d8036ca04f7d5c4175061ba6010b0/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/ef7d8036ca04f7d5c4175061ba6010b0/transformed/lifecycle-runtime-ktx-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/368376b67df1100e6d926b646c7ed06d/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/368376b67df1100e6d926b646c7ed06d/transformed/lifecycle-viewmodel-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/c6a391833adf6e19b196481d33120544/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/c6a391833adf6e19b196481d33120544/transformed/lifecycle-livedata-core-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/e2e2d0fe8aa7db788a3a896c4f840314/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/e2e2d0fe8aa7db788a3a896c4f840314/transformed/lifecycle-livedata-core-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/365456ee137534b6d40790527a97a5ee/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/365456ee137534b6d40790527a97a5ee/transformed/lifecycle-viewmodel-savedstate-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/683ced6a389bbf024c43268872d955f1/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/683ced6a389bbf024c43268872d955f1/transformed/lifecycle-viewmodel-ktx-2.8.7/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/7f0cae5cf76ddd8b81f3901795f96f54/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/7f0cae5cf76ddd8b81f3901795f96f54/transformed/lifecycle-livedata-2.8.7/AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/9c4e43e324fff629ef6e28a534906dc2/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/9c4e43e324fff629ef6e28a534906dc2/transformed/lifecycle-runtime-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/99f9255976233642d76aa2808ac268a1/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/99f9255976233642d76aa2808ac268a1/transformed/lifecycle-viewmodel-compose-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/426daf269a738d7a364f4d48a8092247/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/426daf269a738d7a364f4d48a8092247/transformed/material-icons-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/92d5bbcf747ad0c7438ff27ed68561ea/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/92d5bbcf747ad0c7438ff27ed68561ea/transformed/ui-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/c12616a36968ab02aac2fc343c9f63c3/transformed/activity-ktx-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/c12616a36968ab02aac2fc343c9f63c3/transformed/activity-ktx-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/2a49700de3bf71d9f9dbec395b1b02c3/transformed/activity-compose-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] /Users/antoine/.gradle/caches/8.11.1/transforms/2a49700de3bf71d9f9dbec395b1b02c3/transformed/activity-compose-1.9.3/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bc10ad130de58dfe63f24fbbd385b10a/transformed/datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-core-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/bc10ad130de58dfe63f24fbbd385b10a/transformed/datastore-core-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/51eaa248f73c8a1294d23c9fb9b90812/transformed/datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/51eaa248f73c8a1294d23c9fb9b90812/transformed/datastore-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/d31e219d9ff0b7e60f504381015d597c/transformed/datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore-preferences-android:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/d31e219d9ff0b7e60f504381015d597c/transformed/datastore-preferences-release/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/5903c097d8d2db9ea90a55b66731676f/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/5903c097d8d2db9ea90a55b66731676f/transformed/runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a5b523841b919b9711a56d4b31710e8a/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.6] /Users/antoine/.gradle/caches/8.11.1/transforms/a5b523841b919b9711a56d4b31710e8a/transformed/runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/973495dda6a36c72f1a396c627920195/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/973495dda6a36c72f1a396c627920195/transformed/annotation-experimental-1.4.1/AndroidManifest.xml:5:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/cb740a3b9c4a96142bf1bfa3b93ce74b/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/cb740a3b9c4a96142bf1bfa3b93ce74b/transformed/tracing-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/0ea455f16b2a0f6ed3625c865010462a/transformed/tracing-ktx-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing-ktx:1.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/0ea455f16b2a0f6ed3625c865010462a/transformed/tracing-ktx-1.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/antoine/.gradle/caches/8.11.1/transforms/507de44ca2f3cb42011d3c4337878678/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.exifinterface:exifinterface:1.3.2] /Users/antoine/.gradle/caches/8.11.1/transforms/507de44ca2f3cb42011d3c4337878678/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/376155064ffa24580fa11cd7dc03cb9f/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] /Users/antoine/.gradle/caches/8.11.1/transforms/376155064ffa24580fa11cd7dc03cb9f/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/3e26816ab1a2752f84b1bf691f811630/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/3e26816ab1a2752f84b1bf691f811630/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f39a900dd193d21e385bfd7c4d2cf51d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f39a900dd193d21e385bfd7c4d2cf51d/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
+MERGED from [com.google.ai.edge.litert:litert:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f7222da416de8838724fec3345f0736a/transformed/litert-1.4.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/f7222da416de8838724fec3345f0736a/transformed/litert-1.4.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-gpu:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60434196a4868e2987e1824f0a2294e5/transformed/litert-gpu-1.4.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-gpu:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60434196a4868e2987e1824f0a2294e5/transformed/litert-gpu-1.4.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8191bac2ba2f761aa3c148a5b6e02361/transformed/litert-api-1.4.0/AndroidManifest.xml:6:5-7:38
+MERGED from [com.google.ai.edge.litert:litert-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/8191bac2ba2f761aa3c148a5b6e02361/transformed/litert-api-1.4.0/AndroidManifest.xml:6:5-7:38
+	android:targetSdkVersion
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml
+service#androidx.camera.core.impl.MetadataHolderService
+ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:24:9-33:19
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:29:9-33:78
+MERGED from [androidx.camera:camera-core:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/38cc0bd3fbefc285a21c7978b65191b7/transformed/camera-core-1.4.1/AndroidManifest.xml:29:9-33:78
+	tools:node
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:29:13-31
+	android:enabled
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:26:13-36
+	android:exported
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:28:13-75
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:25:13-75
+meta-data#androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER
+ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:30:13-32:89
+	android:value
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:32:17-86
+	android:name
+		ADDED from [androidx.camera:camera-camera2:1.4.1] /Users/antoine/.gradle/caches/8.11.1/transforms/63ca5d517cef7917898efc3d21006f72/transformed/camera-camera2-1.4.1/AndroidManifest.xml:31:17-103
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] /Users/antoine/.gradle/caches/8.11.1/transforms/083c2acb9c418c84b6c5c2c8acab4d2c/transformed/startup-runtime-1.1.1/AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] /Users/antoine/.gradle/caches/8.11.1/transforms/3feb23f65f5f7291e4a48c37c2b2cc25/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+permission#org.zebratelescope.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+uses-permission#org.zebratelescope.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] /Users/antoine/.gradle/caches/8.11.1/transforms/65a41d8c0f9dd05094f1add03b8cdfec/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] /Users/antoine/.gradle/caches/8.11.1/transforms/f8c0631939014efcbef4b357709791a8/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] /Users/antoine/.gradle/caches/8.11.1/transforms/ab80b871bb33de345e6b95ad040d6641/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+uses-native-library
+ADDED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:8:9-10:40
+	android:required
+		ADDED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:10:13-37
+	android:name
+		ADDED from [com.google.ai.edge.litert:litert-gpu-api:1.4.0] /Users/antoine/.gradle/caches/8.11.1/transforms/60e01032a5c03ad321b98d81eae97f52/transformed/litert-gpu-api-1.4.0/AndroidManifest.xml:9:13-40
+uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
+IMPLIED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12 reason: org.tensorflow.lite.gpu.api has a targetSdkVersion < 4
+uses-permission#android.permission.READ_PHONE_STATE
+IMPLIED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12 reason: org.tensorflow.lite.gpu.api has a targetSdkVersion < 4
+uses-permission#android.permission.READ_EXTERNAL_STORAGE
+IMPLIED from /Users/antoine/Desktop/MIT/ZebraTelescope/First_app/app/src/main/AndroidManifest.xml:2:1-33:12 reason: org.tensorflow.lite.gpu.api requested WRITE_EXTERNAL_STORAGE
