@@ -1,0 +1,5 @@
+model,size_fp32_MB,size_int8_MB,cpu_fp32_ms,cpu_int8_ms,gpu_fp32_ms,gpu_int8_ms,best_fps,peak_mem_cpu_int8_MB,peak_mem_gpu_MB
+YOLO26n + FI,9.9,3.0,82.3,44.3,31.8,32.8,31.4,62.1,164.7
+YOLO26s + LD,38.2,10.3,292.1,107.1,61.5,61.0,16.4,82.3,261.7
+YOLO11s + FI+LD,38.0,10.2,288.2,96.8,59.6,60.6,16.8,79.7,263.2
+YOLOv5s + FI,36.7,9.7,321.1,85.7,59.3,57.7,17.3,92.8,258.6

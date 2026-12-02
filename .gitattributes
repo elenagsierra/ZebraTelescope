@@ -6,3 +6,4 @@ src/pixel_models/redwood_640_p60_int8.pt2 filter=lfs diff=lfs merge=lfs -text
 src/pixel_models/redwood_960_p40_int8.pt2 filter=lfs diff=lfs merge=lfs -text
 src/pixel_models/redwood_960_p20_int8.pt2 filter=lfs diff=lfs merge=lfs -text
 src/pixel_models/redwood_1280_p40_int8.pt2 filter=lfs diff=lfs merge=lfs -text
+emd_distillation/efficient_megadetector_distilled_work/results_pixel/pixel_models/*.tflite filter=lfs diff=lfs merge=lfs -text

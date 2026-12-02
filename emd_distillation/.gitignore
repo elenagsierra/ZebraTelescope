@@ -5,3 +5,4 @@ third_party/
 weights
 *.pt
 *.tflite
+!**/pixel_models/*.tflite
