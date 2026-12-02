@@ -20,6 +20,8 @@ cd src/pruning_quantization
 - **Splits:** 70 / 15 / 15 within each source, by group so near-duplicates stay in one split (camera site for Serengeti, day + 0.01° GPS cell for GZCD).
   Calibration uses 128 or 512 train images, and sensitivity scans use a fixed 500-image val subset (half per source).
   `telescope` is used just as a test set.
+  It is built by `python dataset.py telescope` (or `sbatch jobs/data.sh telescope`, then `splits`) from the Ohio clips' exported boxes in `data/labelled_ohio_data/`: every frame of the labelled WIDE clips, stored at 1280 × 720, grouped by sighting.
+  The clips are in Git LFS, so run `git lfs pull` first.
 - **Models** (`models/`): fine-tuned models are saved as `<name>.pt`, a YOLOv5 checkpoint with the run's settings inside, which MegaDetector loads directly (`run_detector.load_detector(path)`).
   QAT models are saved as `<name>.pt2` (`torch.export`) and loaded with `checkpoints.load_exported(path)`.
   `quantize.to_tflite` converts a quantized graph to `.tflite`.
@@ -43,7 +45,7 @@ MegaDetector v1000 models:
 
 ## Evaluation and results
 
-- **Eval sets:** `test_serengeti` and `test_gzcd` (human boxes).
+- **Eval sets:** `test_serengeti`, `test_gzcd`, and `test_telescope` (human boxes).
   `agree_serengeti` scores pseudo-labeled test images against LILA's published redwood detections at confidence ≥ 0.3.
 - **Metrics** (only using animal class): mAP@[.5:.95], AP50, and precision and recall at IoU 0.5 and confidence 0.3.
   Precision and recall are also reported per box-size bin: tiny (< 32² px), small (32²–96²), medium (96²–256²), and large (> 256²), measured on the stored 1280 px image.

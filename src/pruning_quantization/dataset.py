@@ -9,7 +9,7 @@ plus, written by `splits` and `lists`:
     splits/<source>.json    train / val / test image ids; splits/manifest.json has each coco.json's sha256
     lists/<name>.txt        image paths: train, calib (the first 128 are the small set), stats, scan
 
-    python dataset.py gzcd | serengeti --meta-dir <large scratch dir> | splits | lists
+    python dataset.py gzcd | serengeti --meta-dir <large scratch dir> | telescope | splits | lists
 """
 
 import argparse
@@ -43,6 +43,10 @@ GZCD_CELL_DEG = 0.01  # GZCD groups: day + ~1.1 km GPS cell
 SERENGETI = "Snapshot Serengeti"
 SERENGETI_UNBOXED = 10_000  # zebra images without human boxes, labeled from redwood's results
 SERENGETI_REDWOOD = "md1000-redwood_results_raw"
+
+OHIO = Path(__file__).resolve().parents[2] / "data"  # the Ohio telescope clips (Git LFS) and their exported boxes
+TELESCOPE_COCO = OHIO / "labelled_ohio_data" / "annotations" / "WIDE" / "coco.json"
+TELESCOPE_VIDEOS = OHIO / "unlabelled_Ohio_videos"
 
 
 # ---------------------------------------------------------------- COCO helpers
@@ -96,13 +100,21 @@ def fetch(url, retries=5):
 
 def store_image(data, dst, expected_size=None):
     """
-    Save an image at a STORE_SIZE long side (never upscaled), without EXIF.
+    Save downloaded image bytes with save_stored.
     :param expected_size: (width, height) the boxes refer to; a mismatch raises
     :return: (scale, stored (width, height))
     """
     img = Image.open(io.BytesIO(data))
     if expected_size and img.size != tuple(expected_size):
         raise ValueError(f"{dst.name}: size {img.size}, boxes are for {tuple(expected_size)}")
+    return save_stored(img, dst)
+
+
+def save_stored(img, dst):
+    """
+    Save a PIL image at a STORE_SIZE long side (never upscaled), without EXIF.
+    :return: (scale, stored (width, height))
+    """
     scale = min(1.0, STORE_SIZE / max(img.size))
     if scale < 1:
         img = img.resize((round(img.width * scale), round(img.height * scale)), Image.Resampling.LANCZOS)
@@ -214,6 +226,52 @@ def build_serengeti(meta_dir, root=DATA_DIR, workers=16, seed=0, cloud="gcp"):
     items += [item(i, "redwood", redwood_boxes(redwood[info[i]["file_name"]])) for i in sampled]
     inputs = {k: row[k] for k in (f"metadata_url_{cloud}", f"bbox_url_{cloud}", SERENGETI_REDWOOD, f"image_base_url_{cloud}")}
     download_source(root, "serengeti", items, inputs | {"unboxed_seed": seed}, workers)
+
+
+def build_telescope(root=DATA_DIR, coco_path=TELESCOPE_COCO, videos=TELESCOPE_VIDEOS, workers=16):
+    """
+    Build the telescope test set from the Ohio clips' exported COCO (data/labelled_ohio_data): every frame of each labelled
+    clip, decoded with OpenCV and stored at a STORE_SIZE long side, with its boxes scaled to match. Groups are the exporter's
+    sightings. The clips are in Git LFS, so `git lfs pull` them first.
+    """
+    import cv2
+
+    src = read_json(coco_path)
+    out = Path(root) / "telescope"
+    by_video = defaultdict(list)
+    for img in src["images"]:
+        by_video[img["source_video"]].append(img)
+
+    def store(video):
+        """Decode a clip in order (the exporter numbers frames 0, 1, ... as decoded) and store its frames."""
+        frames = sorted(by_video[video], key=lambda i: i["frame_index"])
+        if [i["frame_index"] for i in frames] != list(range(len(frames))):
+            raise ValueError(f"{video}: frame indices in {coco_path} aren't 0..{len(frames) - 1}")
+        cap = cv2.VideoCapture(str(Path(videos) / video))
+        if not cap.isOpened():
+            raise ValueError(f"{video}: can't open it (still a Git LFS pointer?)")
+        cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 0)  # unrotated, as the exporter's ffmpeg -noautorotate frames the boxes are on
+        stored = {}
+        for img in frames:
+            ok, frame = cap.read()
+            if not ok or frame.shape[1::-1] != (img["width"], img["height"]):
+                raise ValueError(f"{video}: frame {img['frame_index']} is missing or not {img['width']}x{img['height']}")
+            stored[img["id"]] = save_stored(Image.fromarray(frame[..., ::-1]), out / img["file_name"])  # BGR → RGB
+        if cap.read()[0]:
+            raise ValueError(f"{video}: more frames than the {len(frames)} in {coco_path}")
+        cap.release()
+        return stored
+
+    with ThreadPoolExecutor(workers) as pool:
+        stored = {k: v for frames in pool.map(store, sorted(by_video)) for k, v in frames.items()}
+    sha256 = hashlib.sha256(Path(coco_path).read_bytes()).hexdigest()
+    coco = new_coco() | {"info": {"coco": str(coco_path), "coco_sha256": sha256}}
+    coco["images"] = [img | dict(zip(("width", "height"), stored[img["id"]][1])) for img in src["images"]]
+    for a in src["annotations"]:
+        bbox = [v * stored[a["image_id"]][0] for v in a["bbox"]]
+        coco["annotations"].append(a | {"bbox": bbox, "area": bbox[2] * bbox[3]})
+    write_json(out / "coco.json", coco)
+    print(f"telescope: {len(coco['images'])} images, {len(coco['annotations'])} boxes")
 
 
 # ---------------------------------------------------------------- splits and lists
@@ -372,15 +430,18 @@ def stats_batches(root, img_size, stride, batch_size=16):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=["gzcd", "serengeti", "splits", "lists"])
+    p.add_argument("step", choices=["gzcd", "serengeti", "telescope", "splits", "lists"])
     p.add_argument("--root", default=str(DATA_DIR), help="data folder")
     p.add_argument("--meta-dir", help="serengeti: where LILA's metadata goes")
-    p.add_argument("--workers", type=int, default=16, help="parallel downloads")
+    p.add_argument("--workers", type=int, default=16, help="parallel downloads (telescope: clips decoded in parallel)")
+    p.add_argument("--videos", default=str(TELESCOPE_VIDEOS), help="telescope: folder with the Ohio clips (LFS-pulled)")
     a = p.parse_args()
     if a.step == "gzcd":
         build_gzcd(a.root, a.workers)
     elif a.step == "serengeti":
         build_serengeti(a.meta_dir, a.root, a.workers)
+    elif a.step == "telescope":
+        build_telescope(a.root, videos=a.videos, workers=a.workers)
     elif a.step == "splits":
         make_splits(a.root)
     else:

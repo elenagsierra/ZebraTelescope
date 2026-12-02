@@ -70,6 +70,11 @@ Each `.json` records the input layout and each output's layout, which `run_tflit
 - **Sustained runs:** each short-list setting (`<file stem> <cpu|gpu|tpu> <fp32|fp16|int8>` per line) runs for 5 minutes as ten 30 s calls, with the thermal status, skin, battery, and TPU temperatures, the TPU cooling level, and CPU/GPU frequencies read between calls (from the live readings in `dumpsys thermalservice`, not its cached ones), then a 5-minute cooldown.
   Steady-state FPS is from the last 2 minutes.
 - **Host mAP:** each `.tflite` runs in the LiteRT interpreter on `test_serengeti` and `test_gzcd`, through MegaDetector's pipeline, against the same PyTorch model (FP32, or the INT8 fake-quant graph) at the same input; rows report both and `delta_mAP`, with 95% bootstrap intervals.
+  Other eval sets run with `--eval-sets`; sets already in the CSV are skipped per file.
+  `test_telescope` (20k frames) scores each file once, with the same metrics, by the faster runtime that still matches the phone (`runtime` column).
+  FP32 and QAT INT8 files are scored by the PyTorch model they were converted from, on the GPU (`jobs/eval_reference.sh`, runtime `pytorch`), which was within 0.003 mAP of the `.tflite` on the other sets.
+  The PTQ INT8 files (cedar, larch, sorrel), whose PyTorch graphs don't match (sorrel's `.tflite` scored 0.03 mAP lower), run as `.tflite` on CPUs in shards (`jobs/eval_tflite_shards.sh`) that `jobs/eval_tflite_merge.sh` scores together (runtime `litert`).
+  These rows have no `ref_*` or `delta_mAP`.
 
 ## Results
 
