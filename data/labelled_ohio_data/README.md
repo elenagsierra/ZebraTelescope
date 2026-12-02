@@ -11,6 +11,14 @@ Open [Ohio Label Studio](https://l9tgb0bk-18081.use.devtunnels.ms/) and sign in 
 
 ## Export COCO for evaluation
 
+The completed WIDE labels are in [Label Studio JSON](annotations/WIDE/label-studio.json) and [COCO JSON](annotations/WIDE/coco.json). The COCO image paths refer to frames extracted from the original Ohio clips. With the source videos available through Git LFS and FFmpeg on your PATH, run this from `data/labelled_ohio_data` to generate `coco.json` and the JPEGs for the evaluator.
+
+```bash
+python export_coco.py annotations/WIDE/label-studio.json --output exports/telescope-wide
+```
+
+Add `--annotations-only` to generate just the COCO JSON. The repository stores the annotations and source videos to avoid duplicating the footage as JPEGs.
+
 Save the full Label Studio JSON downloads as `exports/WIDE.json` and `exports/LONG.json` on the machine that has the source videos. From this directory, run:
 
 ```bash

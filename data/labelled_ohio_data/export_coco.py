@@ -70,7 +70,7 @@ def pixel_box(box, width, height):
     return [left, top, right - left, bottom - top]
 
 
-def export_dataset(exports, output, frame_base):
+def export_dataset(exports, output, frame_base, annotations_only=False):
     clips = load_clips(exports)
     if output.exists():
         raise ValueError(f"Output already exists: {output}")
@@ -102,17 +102,18 @@ def export_dataset(exports, output, frame_base):
                     boxes[frame].append(bbox)
 
             folder = Path("images") / metadata["lens"] / relative.with_suffix("")
-            destination = dataset / folder
-            destination.mkdir(parents=True)
-            print(f"Extracting {frame_count} frames from {name}", flush=True)
-            subprocess.run(
-                ["ffmpeg", "-nostdin", "-loglevel", "error", "-xerror", "-threads", "4",
-                 "-noautorotate", "-i", str(source), "-map", "0:v:0", "-fps_mode", "passthrough",
-                 "-q:v", "2", "-start_number", "0", str(destination / "frame%06d.jpg")],
-                check=True,
-            )
-            if len(list(destination.glob("frame*.jpg"))) != frame_count:
-                raise ValueError(f"{name}: extracted frame count differs from the source")
+            if not annotations_only:
+                destination = dataset / folder
+                destination.mkdir(parents=True)
+                print(f"Extracting {frame_count} frames from {name}", flush=True)
+                subprocess.run(
+                    ["ffmpeg", "-nostdin", "-loglevel", "error", "-xerror", "-threads", "4",
+                     "-noautorotate", "-i", str(source), "-map", "0:v:0", "-fps_mode", "passthrough",
+                     "-q:v", "2", "-start_number", "0", str(destination / "frame%06d.jpg")],
+                    check=True,
+                )
+                if len(list(destination.glob("frame*.jpg"))) != frame_count:
+                    raise ValueError(f"{name}: extracted frame count differs from the source")
             for frame in range(frame_count):
                 image_id = len(coco["images"]) + 1
                 coco["images"].append({
@@ -128,6 +129,7 @@ def export_dataset(exports, output, frame_base):
                         "category_id": 1, "species": "zebra", "bbox": bbox,
                         "area": bbox[2] * bbox[3], "iscrowd": 0,
                     })
+        dataset.mkdir(exist_ok=True)
         (dataset / "coco.json").write_text(json.dumps(coco, allow_nan=False) + "\n")
         dataset.rename(output)
     print(f"{output}: {len(coco['images'])} frames and {len(coco['annotations'])} boxes")
@@ -138,9 +140,10 @@ def main():
     parser.add_argument("exports", type=Path, nargs="+", help="Full JSON exports from Label Studio")
     parser.add_argument("--output", type=Path, required=True, help="New dataset directory")
     parser.add_argument("--label-studio-frame-base", type=int, choices=(0, 1), default=1)
+    parser.add_argument("--annotations-only", action="store_true", help="Write COCO JSON without extracting JPEGs")
     args = parser.parse_args()
     try:
-        export_dataset(args.exports, args.output, args.label_studio_frame_base)
+        export_dataset(args.exports, args.output, args.label_studio_frame_base, args.annotations_only)
     except (ValueError, KeyError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"{error}\n")
 
