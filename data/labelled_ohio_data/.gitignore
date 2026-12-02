@@ -1,0 +1,5 @@
+/.label-studio/
+/media/
+/tasks/
+__pycache__/
+/exports/
