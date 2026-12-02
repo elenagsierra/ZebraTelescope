@@ -1,0 +1,16 @@
+{
+  "student": "yolo11s.pt",
+  "teacher": "redwood",
+  "fi": false,
+  "fi_weight": 1.0,
+  "fi_norm": true,
+  "fi_box_scale": 1.2,
+  "fi_bg_weight": 0.0,
+  "ld": "none",
+  "ld_weight": 1.0,
+  "ld_T": 10.0,
+  "ld_teacher": "larch",
+  "vote_conf": 0.05,
+  "vote_iou": 0.6,
+  "half_teacher": true
+}

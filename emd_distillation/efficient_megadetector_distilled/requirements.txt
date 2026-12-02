@@ -1,0 +1,7 @@
+ultralytics==8.4.224
+huggingface_hub
+ijson
+requests
+pyyaml
+pandas
+tqdm
