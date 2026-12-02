@@ -1,0 +1,8 @@
+<View>
+  <Header value="$clip_details" />
+  <Video name="video" value="$video" frameRate="30" />
+  <VideoRectangle name="box" toName="video" />
+  <Labels name="species" toName="video">
+    <Label value="Zebra" background="#22C55E" />
+  </Labels>
+</View>
